@@ -1,0 +1,11 @@
+{
+  "completed_at": "2026-12-31T09:15:51Z",
+  "conclusion": "cancelled",
+  "labels": ["macos-latest"],
+  "name": "Test (bun on macos-latest)",
+  "runner_id": 0,
+  "runner_name": "",
+  "started_at": "2026-12-31T08:21:28Z",
+  "status": "completed",
+  "steps": []
+}
