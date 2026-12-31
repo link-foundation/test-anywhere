@@ -1,0 +1,14 @@
+job log	lines	warning, hint or issue lines
+1_Test (node on windows-latest).txt	1681	123,147,1664,1681
+2_Test (node on ubuntu-latest).txt	1695	84,136,161,1678,1695
+4_Test (node on macos-latest).txt	1697	85,137,162,1679,1697
+5_Test (deno on windows-latest).txt	1133	747,751,1133
+6_Test (legacy Deno 1.46).txt	433	83,135,416,433
+7_Test (bun on windows-latest).txt	549	549
+8_Coverage (deno).txt	1180	83,135,787,791,1157,1159,1163,1180
+9_Test (deno on macos-latest).txt	1148	85,761,765,1148
+10_Test (bun on ubuntu-latest).txt	562	84,562
+11_Lint and Format Check.txt	213	81,133,158,196,213
+12_Test (deno on ubuntu-latest).txt	1146	84,760,764,1146
+13_Coverage (node).txt	1716	83,135,160,1699,1716
+14_Coverage (bun).txt	568	83,568

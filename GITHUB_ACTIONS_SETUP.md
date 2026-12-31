@@ -2,11 +2,13 @@
 
 ## Manual Release Workflow Configuration
 
-This guide explains how to enable the manual release workflow for this repository.
+Use **Checks and release** for validation and releases. A PR update runs the fast checks. Mark the draft ready for review to run the full OS and runtime matrix. After additional commits, return the PR to draft and mark it ready again to repeat the full checks. A manual dispatch defaults to **checks** and publishes nothing.
+
+A push to main processes pending changesets after validation. The **instant** mode creates a version directly on main. Both require npm trusted publishing configured for `release.yml` and a rule allowing the Actions bot to push version metadata. The **changeset-pr** mode opens a PR instead. The settings below apply to that last mode.
 
 ## Problem
 
-When running the Manual Release workflow, you may encounter permission errors:
+When creating a changeset PR, you may encounter permission errors:
 
 ```
 remote: Permission to link-foundation/test-anywhere.git denied to github-actions[bot].
@@ -106,9 +108,9 @@ For repositories created after **February 2, 2023**, GitHub Actions has read-onl
 Once the repository setting is enabled:
 
 1. Go to **Actions** tab
-2. Select **Manual Release** workflow
+2. Select the **Checks and release** workflow
 3. Click **Run workflow** button
-4. Fill in the form:
+4. Select **main** and **changeset-pr**.
    - **Release type**: patch/minor/major
    - **Description**: (optional) Description of changes
 5. Click **Run workflow**

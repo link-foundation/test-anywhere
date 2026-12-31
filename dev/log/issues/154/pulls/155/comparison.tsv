@@ -1,0 +1,722 @@
+path	template blob	abcdf37 blob	comparison	application to test-anywhere
+.changeset/README.md	9f5c74999fe7560707523202d859b0c173b429f4	e5b6d8d6a67ad0dca8f20117fbfc72e076882d00	different	project content
+.changeset/ci-audit-coverage.md	e258f2c7d33cf05c7e0d234642d319eb6b339af4	-	template only	template content
+.changeset/ci-infrastructure-resilience.md	eaa31eb6cddda863d3b305968c7597816db22d35	-	template only	template content
+.changeset/config.json	6679c8be0914a505a268feeaf9d3e1d2a8f54743	2be13d43105bb89e816ee8d0949fd4a8c1830676	different	project content
+.changeset/fix-repository-audits-and-test-coverage.md	e75c9073230796570e241e0c9a06a62094f02cf3	-	template only	template content
+.changeset/fix-universal-test-options.md	-	6b044076833ec6f9c3b99b809d28abd5fcbe889e	project only	project content
+.changeset/honest-release-checks.md	289f55e228a994e81e1692706b05b117682bb33b	-	template only	template content
+.changeset/javascript-first-rust-integration.md	49b87c27007797da62f8f43331566e7a4853dfa9	-	template only	template content
+.changeset/merge-tree-and-registry-cleanup.md	ad26800f19ce6a7afa989eacdab1d86a33544784	-	template only	template content
+.changeset/pages-artifact-retry.md	569987ed56ee903174abca38b41b0a726e8207d3	-	template only	template content
+.changeset/pipeline-checks-and-release-audits.md	3c24728740b51748cbd7fc34ffd8c085fb21fe9c	-	template only	template content
+.changeset/quiet-safe-release-gates.md	a0e4227e3c4dcb31f32593447f7d9a08a796ab28	-	template only	template content
+.changeset/release-and-ci-integrity.md	1bc9449a29f928cac761ecae6c9b261bc5ecf4e2	-	template only	template content
+.changeset/release-formatter-exact-moves.md	63b3ac4b0348717f7e82c4b13bb97b0e76dcbc52	-	template only	template content
+.changeset/reliable-pipeline.md	7bbb4d6832fde0fccc051da8dda7dd519d8b2999	-	template only	template content
+.changeset/reliable-template-ci-helpers.md	c9bfbcf7bd09bc39833246b76426dff0e8a7e37f	-	template only	template content
+.changeset/reliable-template-pipelines.md	d07da0271e6df365daddc61b5a75e56289f7e409	-	template only	template content
+.changeset/repair-release-security-evidence.md	66631032fb3ea3f0c4b1e00e87c07695c111df3b	-	template only	template content
+.changeset/repository-pipeline-repairs.md	59a1a076ff2d5a5e53985046341939d2b14d3460	-	template only	template content
+.changeset/tidy-checks-hooks-links.md	8c53a240fe3d722f7f787e2559961608e18087ec	-	template only	template content
+.changeset/transient-links-bun-pin.md	abd6991ee5a16f70065bf0d98bd66d46fa003365	-	template only	template content
+.changeset/verify-pipeline-evidence.md	0c97020c6fa6d2f302bd4e88bde5d40aa1218616	-	template only	template content
+.changeset/verify-release-evidence.md	7edc6597e519f46e44fa0190423ab8adfce05ef9	-	template only	template content
+.changeset/whole-file-ci-budgets.md	8f1ca5f80fcbf779c8e55951d4d446fe467e1349	-	template only	template content
+.gitattributes	9aea61732aff7c996e436702a65ec9c04654a57d	-	template only	same as template
+.github/actions/artifact-transport/README.md	c1103a599bb4564a14504d9ec655a1e63765c4a0	-	template only	no artifact input between jobs, diagnostic uploads only
+.github/actions/artifact-transport/action.yml	ba9ee3a31b65620d106e1c02ff0bc4f5d02f72ea	-	template only	no artifact input between jobs, diagnostic uploads only
+.github/actions/artifact-transport/extract.mjs	0005a511b93afb1f1a9c7c67114191f8d49d0a89	-	template only	no artifact input between jobs, diagnostic uploads only
+.github/actions/artifact-transport/index.mjs	2148b67ecd28817dee58290abdfd6824840381a3	-	template only	no artifact input between jobs, diagnostic uploads only
+.github/actions/artifact-transport/package-lock.json	cdecf3ff3c9306530ca07bbe436630a8df265fa1	-	template only	no artifact input between jobs, diagnostic uploads only
+.github/actions/artifact-transport/package.json	a4309a268c6b6d29533f818389cf2a07aa86bbcf	-	template only	no artifact input between jobs, diagnostic uploads only
+.github/actions/artifact-transport/run/action.yml	d55d40f052ac9c19641488937d693955c57cb5f8	-	template only	no artifact input between jobs, diagnostic uploads only
+.github/actions/artifact-transport/search.mjs	c1f89f520349dff548a3e1d9f4b33778799cfd60	-	template only	no artifact input between jobs, diagnostic uploads only
+.github/actions/publish-dockerhub/action.yml	ae70008cca3c60bccead2847423971cba3ab34a1	-	template only	template demo, desktop, Pages, container or preview only
+.github/actions/root-cache/action.yml	28cc27e892f303fa4c451326bd6076ed5fc15d78	-	template only	npm ci on Node 24 with locked project tools and normal npm fetch retries
+.github/actions/setup-buildx-resilient/action.yml	375a1f7e951b7a267e447754cf9b7d87e03c3469	-	template only	template demo, desktop, Pages, container or preview only
+.github/actions/setup-bun/action.yml	b2531fdfd0a80222167a0c907900b14f6845ac9f	-	template only	same as template
+.github/codeql/accepted-findings.json	fe51488c7066f6687ef680d6bfaa4f7768ef205c	-	template only	same as template
+.github/codeql/codeql-config.yml	f306e386d6cd1b61be86d88db1202d0b3798286c	-	template only	same as template
+.github/dependabot.yml	41facdf4fdea4dfbe82db08c48e848f80dcb99d3	-	template only	project implementation
+.github/workflows/example-app.yml	d7d28984e2e577d432284b62d1c630089005ead3	-	template only	template demo, desktop, Pages, container or preview only
+.github/workflows/javascript-first-example.yml	55654392e125597a766df02e2c0ff626397603b7	-	template only	template demo, desktop, Pages, container or preview only
+.github/workflows/javascript-first-gate.yml	b8b8ed2943a6b2d231d16447cbf7ffb17c08a05d	-	template only	template demo, desktop, Pages, container or preview only
+.github/workflows/links.yml	39a9ab3aaebe10a53dadad84841d0b15c9ac4bbb	-	template only	reuse in release.yml quality and weekly maintenance
+.github/workflows/npm-lock-audit.yml	b4b9b7eb1890f2d9dcf89e21e0a82bcb3cdb32d9	-	template only	reuse in release.yml quality and weekly maintenance
+.github/workflows/release.yml	9533fd0b6ab2bdc078382b6e334ae46e65041e38	e8bbdc99f0d234f0dffbc546f667229f10d412de	different	release.yml and experiments/ci/workflows.mjs
+.github/workflows/rerun-unacquired.yml	7ff86b39290c8d2fce4591e1b63b53ca2723181e	-	template only	project implementation
+.github/workflows/security.yml	211370968a4a98d71240aef0abd93bedaf5cee8b	-	template only	reuse in release.yml quality and weekly maintenance
+.github/workflows/workflows.yml	39befe1824cf4bda395ccbc8ad6c4d9f1df37f77	-	template only	workflows.yml and Dependabot
+.github/zizmor.yml	a1c9c8aea4a4907c92cdb4f2cc8009c66c8d2f50	-	template only	project implementation
+.gitignore	d6a4d9047490a69e097860182c47a9488aae57e5	12afd50f967bb2d02a57ef472b0bc6655a684705	different	keep project file
+.husky/README.md	-	749116bc188d63395e4ecbb8a91f28911e551e28	project only	keep project file
+.husky/pre-commit	6a28abfe71fd879017849969d7399b63eeb825f2	2312dc587f61186ccf0d627d678d851b9eef7b82	different	same as template
+.husky/pre-push	-	54a2cc022f06f6abb2692b587b79cb121d0bee1b	project only	keep project file
+.husky/prepare-commit-msg	-	23123a6f6ff439db9ec2bcac0bb105bf50b1bba8	project only	keep project file
+.jscpd.json	1c8e8c675bee649d7f0296a4d66fd15ce4620348	-	template only	template-specific
+.lycheeignore	6285ad244b6c8469a0f988d71d3cb2545d35b552	-	template only	template-specific
+.prettierignore	7fff56c1e5f58049b17f630aaca8dc09e5e985de	46932b1edc6d8f2493d0071d3069f3a5748b4a9f	different	keep project file
+.prettierrc	3171de5af7f79900ca857d7462c20b108430a958	3171de5af7f79900ca857d7462c20b108430a958	same	same as template
+.secretlintrc.json	7a1a5df3c28e6739fd639bc2a2eac39f62f9a122	-	template only	same as template
+AGENTS.md	c5b848254ff07366f3872caf260821a2fffc5315	-	template only	template-specific
+API_ANALYSIS.md	-	7bf8610bb8284cb15126778fdc3d395ee4dc08dc	project only	keep project file
+CHANGELOG.md	3a2951a62457d5b3c516e976d2c05daf72a0f72f	265cf81adaf4b8c7f59ad01460018309b290e43c	different	keep project file
+CLAUDE.md	-	bb210278e463353b38e44e628e414f5b14570836	project only	keep project file
+GITHUB_ACTIONS_SETUP.md	-	aa33475f65ad0a8dc4ce3052a56f53750fa5b71c	project only	project implementation
+LICENSE	fdddb29aa445bf3d6a5d843d6dd77e10a9f99657	fdddb29aa445bf3d6a5d843d6dd77e10a9f99657	same	same as template
+NATIVE_TEST_FRAMEWORKS_COMPARISON.md	-	bd63bf7b921aac977d6de5927fe158eaf3a7e0aa	project only	keep project file
+README.md	e5888fbd62d17af4a4ca0781a9c3fd43ead851c7	21aec7696b5ac88696894a8de1d6ed8b3376f2b9	different	project implementation
+REQUIREMENTS.md	-	22ad174b7ea5331350fe3f4e7d415f2c3315a9da	project only	keep project file
+bin/example-package-name.js	9edc8df84a060cebc5b9a33d805a058436e446c4	-	template only	template content
+bin/test-anywhere.js	-	b8337a814ffe3376f944ff080cc6f1c42f4a842c	project only	project content
+bunfig.toml	4f929f20712c82fb633ad930ec483f70216d3d81	3ae0e00ec00d8b2f9d54fa396fa2dfe2aaaa9542	different	keep project file
+deno.json	115c1b9b64e43dc6ed82ba110e9b64b91f9f5aae	2617bdad48861afb3728d00ed2086248bd941397	different	project implementation
+deno.lock	03714c0a8a0c319b188b28e6fa7c1c0b74247be1	-	template only	template-specific
+docs/BEST-PRACTICES.md	53c78e52b8aad1fe9d3834c74f1946b92ce3f292	-	template only	template content
+docs/CI-TIMEOUT-BUDGETS.md	ca118f9193034531ff68127ca608710a3cc0a626	-	template only	template content
+docs/CLI_OPTIONS_SPLITTING.md	-	3da3e26aa914f3f606cb898a2170c364b39fe09e	project only	project content
+docs/CONTRIBUTING.md	23b1d9d84272dba1747ac449eb045a3f9eb4a1c5	-	template only	template content
+docs/ISSUE-199-RELEASE-ANALYSIS.md	f89b7b90b0a4ea9e0b76ffb3e52729bd11af9bbe	-	template only	template content
+docs/ISSUE-203-ANALYSIS.md	076a6faa772f5fba1ef3ad9237b6eff39ab0caf9	-	template only	template content
+docs/ISSUE-216-ANALYSIS.md	3b6a4811808cba31335a10bcafc596b8e98a7d53	-	template only	template content
+docs/ISSUE-228-ANALYSIS.md	e25e5c0449209a1247a79f1bc8a6ef39c3fd91b7	-	template only	template content
+docs/ISSUE-262-ANALYSIS.md	4a0cbe65d936acd99b5d542be243944ea8b13e03	-	template only	template content
+docs/case-studies/issue-100/ci-logs/lint-check.log	-	1a3e545f5dfa2d17e5f99a889732e05306bf29d1	project only	project content
+docs/case-studies/issue-100/ci-logs/lint-format-check-20082981026.log	-	1b32b0b2007a3b13f28732eb4ef007b033d02194	project only	project content
+docs/case-studies/issue-100/ci-logs/release-run-20080802494-metadata.json	-	f2a2a69adee6685b8d4cdd6dcedfe19562770ca2	project only	project content
+docs/case-studies/issue-100/ci-logs/release-run-20081643394.log	-	1bee02a6df6848cfde5f76ceeac8d9fed2c9717f	project only	project content
+docs/case-studies/issue-100/ci-logs/release-run-20082354362.log	-	ebaaf6d0dffae193381cf3b54246faf6d52fa977	project only	project content
+docs/case-studies/issue-100/issue-100-multiline-release-notes.md	-	e4d2763b43f633941ffdfc490f4976273c29dbed	project only	project content
+docs/case-studies/issue-100/issue-100-screenshot.png	-	38d5354766068fecbb38433081e9c111c5c2bd60	project only	project content
+docs/case-studies/issue-100/pr-diff-current-check.txt	-	9005ba189037ef9922cef81d49dbd8d4d5a7d60f	project only	project content
+docs/case-studies/issue-100/pr-diff-current.txt	-	b3ccf232bb44e3df0d6ab76407b66e3c2735af2f	project only	project content
+docs/case-studies/issue-100/pr-diff-latest.txt	-	9005ba189037ef9922cef81d49dbd8d4d5a7d60f	project only	project content
+docs/case-studies/issue-100/pr-diff.txt	-	b3ccf232bb44e3df0d6ab76407b66e3c2735af2f	project only	project content
+docs/case-studies/issue-100/recent-workflow-runs.json	-	585209925e7ad9d26dcca3e539914ccd020f7210	project only	project content
+docs/case-studies/issue-100/release-0.8.19-data.json	-	a91cd013214737eac9b1a6fa4c78158cdf4d952d	project only	project content
+docs/case-studies/issue-100/workflow-run-0.8.19.json	-	e69de29bb2d1d6434b8b29ae775ad8c2e48c5391	project only	project content
+docs/case-studies/issue-109/README.md	-	f2b1bd18570128e09245502a3989fabba7e2d57c	project only	project content
+docs/case-studies/issue-109/ci-cd-20114126884-attempt1.log	-	743e8f0293b1f581ee5bddc40d8535efdf5f9aad	project only	project content
+docs/case-studies/issue-109/ci-cd-20114126884.log	-	5cfd60b0738699d2396f6f25e364983433903913	project only	project content
+docs/case-studies/issue-116/README.md	-	776d399e4299b3cca563560ee32a994b7af07bf8	project only	project content
+docs/case-studies/issue-118/README.md	-	7de4f0896a870b41f3dab0e9b362770d69b1527a	project only	project content
+docs/case-studies/issue-124/case-study.md	-	281a2d0a1c2eceeb045b749fe2191bdb7252c571	project only	project content
+docs/case-studies/issue-124/gh-runs.json	-	d516deb884d63ec8d41637619eb021726114964a	project only	project content
+docs/case-studies/issue-124/screenshot.png	-	fe9e85838ea4e73b6dce5138ac06ef8da5a02b7f	project only	project content
+docs/case-studies/issue-126/README.md	-	1910e6d81e0ddf50a8f6e8edc7d05f2c50ef55ea	project only	project content
+docs/case-studies/issue-129/README.md	-	27a405809c7538dc1be1efb74d07790c07f9c532	project only	project content
+docs/case-studies/issue-129/recent-ci-runs.json	-	d56401f4aca3e29acd32cf094c669c03ad570efd	project only	project content
+docs/case-studies/issue-129/release-v0.8.40.json	-	5e4f4e20b43b514d98a5b291133edc4c647b64cb	project only	project content
+docs/case-studies/issue-13/README.md	4240ba09297c62b04e4723f5205a515fe6c76a76	-	template only	template content
+docs/case-studies/issue-13/hive-mind-issue-960.json	6ae0c75dc93183e84012c4d621f7ff45a1e85ab4	-	template only	template content
+docs/case-studies/issue-13/hive-mind-pr-961-diff.txt	ecf74200e52c77859a53df980bfa28a95a695a2c	-	template only	template content
+docs/case-studies/issue-13/hive-mind-pr-961.json	3415e7d7db73b9bf577ba00c558eb856b8bd512c	-	template only	template content
+docs/case-studies/issue-133/README.md	-	ac071c7d19b2873506e3f03b0fe9acd087c8882c	project only	project content
+docs/case-studies/issue-135/README.md	-	b6c892f287eeb8563bf26129c43dddb05b8cd2df	project only	project content
+docs/case-studies/issue-135/experiment-output.txt	-	d7a523632910a444a3a2adfa857c5652688bc8bc	project only	project content
+docs/case-studies/issue-135/issue-124.json	-	380d5ddd2810fb07ff5fda2508752f085b89113f	project only	project content
+docs/case-studies/issue-135/issue-129.json	-	d6c06af3ff7c85a54f658c00b9b61c00c21527e3	project only	project content
+docs/case-studies/issue-135/pr-130.json	-	27ed694b7273691ea31e4ae87abcf2c2be6bb0e5	project only	project content
+docs/case-studies/issue-135/pr-134.json	-	c11300b5c8a5545cb3c1b096528c8e8a090cb908	project only	project content
+docs/case-studies/issue-135/release-body-raw.txt	-	ee4adddf356bfd03adea8bd6bd6f391947c8b516	project only	project content
+docs/case-studies/issue-135/release-v0.8.45.json	-	4afb00894cefcbfa3b9275f61d9cb82fa9bfea0c	project only	project content
+docs/case-studies/issue-150/README.md	-	e30c1fd22e5bd4eaad06f56b194e7d3a1ebf4f9b	project only	project content
+docs/case-studies/issue-21/README.md	1a26fcba8943ec81eff9e8819a43f266328313fb	-	template only	template content
+docs/case-studies/issue-21/ci-logs/run-20803315337.txt	a62468e1e45ca89d6c21424e0d1e871078b7b5ec	-	template only	template content
+docs/case-studies/issue-21/ci-logs/run-20885464993.txt	20541feb33031aa60099af8d8213470b4384bc0e	-	template only	template content
+docs/case-studies/issue-21/issue-111-data.txt	42a4b7b4687914dea32905cab0835ac43ba44a36	-	template only	template content
+docs/case-studies/issue-21/issue-113-data.txt	157d5bd29fcd9f80e4b97c98308f90fbf9c0b4a3	-	template only	template content
+docs/case-studies/issue-21/pr-112-data.json	2bde54d68433cb1db973e8fc7a3ff96b28cfeba4	-	template only	template content
+docs/case-studies/issue-21/pr-112-diff.patch	9a61051d2643cf8d43205bf902576c136579b658	-	template only	template content
+docs/case-studies/issue-21/pr-114-data.json	bb5f52db99e307cce9c67de5f45f3f7c0eafeca8	-	template only	template content
+docs/case-studies/issue-21/pr-114-diff.patch	33f28bdfa6ba98300f0a4ffb3335c6a36862b298	-	template only	template content
+docs/case-studies/issue-212/README.md	033d9e0c77d872300a653b09175d365fa631ede2	-	template only	template content
+docs/case-studies/issue-212/validation/baseline-regressions.log.gz	6516e91c63f79a10c3df6f2445a056edcefec8b1	-	template only	template content
+docs/case-studies/issue-212/validation/bun-tests.log.gz	c927f3fb4e11fc3f6a5d1260d4905a34b799ab08	-	template only	template content
+docs/case-studies/issue-212/validation/checks-and-release-37557125805.log.gz	f92bb8c0a2adf13dfd417282dfd38e6322ea4e16	-	template only	template content
+docs/case-studies/issue-212/validation/commit-message-crlf-after.log.gz	e887ff04033d44092d3b2e86fb466d04d88a1d62	-	template only	template content
+docs/case-studies/issue-212/validation/commit-message-crlf-before.log.gz	ee659bf3bf97f71e0a9c77f542303ee0eda623d3	-	template only	template content
+docs/case-studies/issue-212/validation/deno-tests.log.gz	0e4bf25960fd36f590276c81718ba7240094f1fc	-	template only	template content
+docs/case-studies/issue-212/validation/node-tests.log.gz	458d896a20efe4e91edabc5ac82ec65350aab423	-	template only	template content
+docs/case-studies/issue-212/validation/security-37555257997.log.gz	1e3d9b519b18b716e4009454b5af1855ae0a4966	-	template only	template content
+docs/case-studies/issue-23/README.md	3a8e974437af04ba3cbb23fe804be4ebb3fd4ec5	-	template only	template content
+docs/case-studies/issue-23/data/hive-mind-check-version.mjs	d177e0f8996fb2ea13878762b32a3ddc118d7fc3	-	template only	template content
+docs/case-studies/issue-23/data/hive-mind-ci.yml	b464861d9f38abbd9893395100b807e99a0aa873	-	template only	template content
+docs/case-studies/issue-23/data/hive-mind-eslint.config.mjs	ac4d804b59be76659fb96c468c7bdd12a10a0d7e	-	template only	template content
+docs/case-studies/issue-23/data/hive-mind-release.yml	f7730771b91d644f9861e821921ccaf57dfb00ec	-	template only	template content
+docs/case-studies/issue-23/data/issue-1126-details.txt	686a3eae848a63a25af64799fa490f4a46411b83	-	template only	template content
+docs/case-studies/issue-23/data/issue-1141-comments.json	0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc	-	template only	template content
+docs/case-studies/issue-23/data/issue-1141-details.txt	f66b85d7dd36bd9b880b1326ffebee17bb45b969	-	template only	template content
+docs/case-studies/issue-23/data/pr-1127-conversation-comments.json	bae16e06b841f0a19ddb6e96d689812f44c89bd3	-	template only	template content
+docs/case-studies/issue-23/data/pr-1127-diff.txt	1c10df9d656e357ae0067c3225e245348b4c20b8	-	template only	template content
+docs/case-studies/issue-23/data/pr-1127-review-comments.json	0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc	-	template only	template content
+docs/case-studies/issue-23/data/pr-1142-conversation-comments.json	340a0373059f1c82ab6e29bfa1287a3f3696de53	-	template only	template content
+docs/case-studies/issue-23/data/pr-1142-diff.txt	6ec5321e04e194106aa9e5c57f722803f4907115	-	template only	template content
+docs/case-studies/issue-23/data/pr-1142-review-comments.json	0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc	-	template only	template content
+docs/case-studies/issue-25/DETAILED-COMPARISON.md	51fcbe8ba6d381928e23542df83d7192d4be982b	-	template only	template content
+docs/case-studies/issue-25/README.md	10e19af530e13ea946942010df0ba5bd273d188d	-	template only	template content
+docs/case-studies/issue-25/data/hive-mind-file-tree.txt	d0fb16c96e0aa58e71f53b64c5012a9919dff6c4	-	template only	template content
+docs/case-studies/issue-25/data/issue-1274-case-study.md	6102ea583918590ca11e9cd725c0288679757d79	-	template only	template content
+docs/case-studies/issue-25/data/issue-1278-case-study.md	f9bc708565466c654d41b4824686c1f3fde3f9f7	-	template only	template content
+docs/case-studies/issue-25/data/template-file-tree.txt	4af61d7e9eb7a96d4045badf2ab896bd30aec9b8	-	template only	template content
+docs/case-studies/issue-29/README.md	df6f5b5a6e695f2d3a34496db4fbe18fb682e9e7	-	template only	template content
+docs/case-studies/issue-299/README.md	998c127fa0534ab24b4f4adf21cd440e88898e26	-	template only	template content
+docs/case-studies/issue-3/README.md	cb499c982431d42276b0d220d6e2c0be8aa9db6c	-	template only	template content
+docs/case-studies/issue-3/created-issues.md	8d274a177a7d701f4eca924a0e0e7e9ab515e7f9	-	template only	template content
+docs/case-studies/issue-3/issue-data.json	9a79ea323d9678ecdc9d4d710b8ba46b61a5e55f	-	template only	template content
+docs/case-studies/issue-3/original-format-release-notes.mjs	31be79849c24e1723db3e5df079c5d82f4af0663	-	template only	template content
+docs/case-studies/issue-3/reference-pr-59-diff.txt	78ad4aced552e07bfc57936e231e42e886431464	-	template only	template content
+docs/case-studies/issue-3/reference-pr-59.json	4e8c49d707edce4fa721e329197276f6c5284998	-	template only	template content
+docs/case-studies/issue-3/release-v0.1.0.json	421a03f99c59fd3f90a0db29710baabec2efa046	-	template only	template content
+docs/case-studies/issue-3/repositories-with-same-script.json	a43feeb47fe3a106f0a3719a8eb247a87ec4f8b0	-	template only	template content
+docs/case-studies/issue-3/research-notes.md	9b121414628c2cd9e2005cddc4f1835e948216e0	-	template only	template content
+docs/case-studies/issue-31/README.md	d1af67f1749fdf2563580f722d1a0ba1af133c68	-	template only	template content
+docs/case-studies/issue-31/web-capture-pr49-commits.json	98837b09fb090fda8dafa41d5e21deac2922b060	-	template only	template content
+docs/case-studies/issue-33/README.md	9a3d639f9520d97d5a115276fd5c2453b4d6ccf0	-	template only	template content
+docs/case-studies/issue-33/ci-logs/release-24395209194.txt	364d1424f87d4b83307b9929a7911fcb104839fb	-	template only	template content
+docs/case-studies/issue-33/ci-logs/upstream-nodejs-62430.json	1202138f19c247d9c53be06f7b539afbd7ffb89a	-	template only	template content
+docs/case-studies/issue-33/ci-logs/upstream-npm-cli-9151.json	b5a72cccbd560ba720394e4b476608dc53915110	-	template only	template content
+docs/case-studies/issue-33/ci-logs/upstream-runner-images-13883.json	fb9133223f9fb47b3933bba70ce9dce1207e4e43	-	template only	template content
+docs/case-studies/issue-36/README.md	eeef8d57301beb189c3c1d33c48236897c79584e	-	template only	template content
+docs/case-studies/issue-36/ci-logs/release-24399965550.txt	b27caae8745d5233aff3960abfde293370d59622	-	template only	template content
+docs/case-studies/issue-38/CASE-STUDY.md	44c49b962bcbcfb317e3f7269144a4e9adbad90e	-	template only	template content
+docs/case-studies/issue-40/CICD-COMPARISON.md	dcc0662bbfa535600b0508b4abe5f7906f6fab09	-	template only	template content
+docs/case-studies/issue-40/README.md	141a57808f16d380b35f62fb2088a63828a09d72	-	template only	template content
+docs/case-studies/issue-40/data/ci-run-25212337438.json	6ba06512776d76ac7fdd42bbfd386ea3d7d6bf11	-	template only	template content
+docs/case-studies/issue-40/data/ci-runs-branch.json	53d01b68b5c31786f0db4606d8982dfac7450356	-	template only	template content
+docs/case-studies/issue-40/data/downstream-web-capture-issue-98.json	9eec8aaaafad9306078d1402c38114a080926dbf	-	template only	template content
+docs/case-studies/issue-40/data/downstream-web-capture-pr-99.diff	33ac3c7c6100fbb9355ccd35a5b2a0b3676c675b	-	template only	template content
+docs/case-studies/issue-40/data/downstream-web-capture-pr-99.json	5466c04cd452251ba2fa9142c7f5f8b65dd2a432	-	template only	template content
+docs/case-studies/issue-40/data/issue-40.json	f56937f019b5bde2f2ee9cf1761559b343c0edc0	-	template only	template content
+docs/case-studies/issue-40/data/js-cicd-files.txt	74669dac64e1e2e9fa005ef10cf1c1a6913a5a83	-	template only	template content
+docs/case-studies/issue-40/data/js-template-file-tree.txt	4da2f847e90677a8a38e2dbb8a58895ff0463f1c	-	template only	template content
+docs/case-studies/issue-40/data/pr-43.json	dfac2dcad34b62d2e4edb9b48c37ad60ce3b1f5d	-	template only	template content
+docs/case-studies/issue-40/data/related-js-merged-prs.json	19d1be1136b48816a56410966ee5e71bc29597ae	-	template only	template content
+docs/case-studies/issue-40/data/rust-cicd-files.txt	4e8ca4cf7dd7e49856f983a0c8abf6e2bbf1430a	-	template only	template content
+docs/case-studies/issue-40/data/rust-template-file-tree.txt	26f06a79bf244229cf8ef15f12300e9fc4af9300	-	template only	template content
+docs/case-studies/issue-40/data/rust-template-head.txt	13690f5598b5637035d11317b3c32d72c3ce57ac	-	template only	template content
+docs/case-studies/issue-40/data/shields-broken-prefixed-badge.svg	6c8701aa112c554eee24d9fdaf8f225032a4f541	-	template only	template content
+docs/case-studies/issue-40/data/shields-broken-prefixed-prerelease-badge.svg	6c8701aa112c554eee24d9fdaf8f225032a4f541	-	template only	template content
+docs/case-studies/issue-40/data/shields-working-normalized-badge.svg	0f2c111a6329420dc96ec24f4fe3cda0af62e8a6	-	template only	template content
+docs/case-studies/issue-40/data/shields-working-prerelease-badge.svg	fea633df9d9d5af5248916497de2fc981479a24d	-	template only	template content
+docs/case-studies/issue-40/rust-template/create-github-release.rs	fb45ae8ad9baa3d49a1e0007f959e0ffb5b0144a	-	template only	template content
+docs/case-studies/issue-40/rust-template/release.yml	e8b6fb77030f59ecbb748c3e98c2d1cdeba0e079	-	template only	template content
+docs/case-studies/issue-41/README.md	e7a11e92f4d85d7e038c8a70f18a11cd19b77ecd	-	template only	template content
+docs/case-studies/issue-41/data/hive-mind-check-file-line-limits.sh	65630d5c03e8fc939158a1ea0ae7a0bd6f2c39b7	-	template only	template content
+docs/case-studies/issue-41/data/hive-mind-file-tree.txt	a34017ffb02a64aa83ac0bfb79f09bf516883d19	-	template only	template content
+docs/case-studies/issue-41/data/hive-mind-issue-1593-case-study.md	e06ec2958ee042bf0880209664c18509dc946ad9	-	template only	template content
+docs/case-studies/issue-41/data/hive-mind-issue-1593-comments.json	0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc	-	template only	template content
+docs/case-studies/issue-41/data/hive-mind-issue-1593.json	974f28e357c4a075c4d4cc1bb0d385507f16f332	-	template only	template content
+docs/case-studies/issue-41/data/hive-mind-issue-1730-case-study.md	bb5c8cee718a3f5589831531974d36b7dfac95a1	-	template only	template content
+docs/case-studies/issue-41/data/hive-mind-issue-1730-comments.json	0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc	-	template only	template content
+docs/case-studies/issue-41/data/hive-mind-issue-1730.json	1f233f4ddcfcb852074e51885bdecfa349fcbcb9	-	template only	template content
+docs/case-studies/issue-41/data/js-template-check-file-line-limits-before.sh	ae66f276e915cebabf8fc40fb2f21034acb24540	-	template only	template content
+docs/case-studies/issue-41/data/js-template-eslint.config.js	ee9438eaf039289497c80c99dd512e54601be5e8	-	template only	template content
+docs/case-studies/issue-41/data/js-template-file-tree.txt	0d097a3f8e1f718d11176cbe8fe31444516def9a	-	template only	template content
+docs/case-studies/issue-41/data/js-template-issue-41-comments.json	3dad1f8506041d5a34ef8fee2f9791f4b3f3ff75	-	template only	template content
+docs/case-studies/issue-41/data/js-template-issue-41.json	b53a5ae005d9b1ef351fde3fbf8ca2e6388265a7	-	template only	template content
+docs/case-studies/issue-41/data/js-template-release.yml	7090eb5402bbe81fdda60c8a16e991cf33b22842	-	template only	template content
+docs/case-studies/issue-41/data/js-template-warn-threshold-search-before.json	fe51488c7066f6687ef680d6bfaa4f7768ef205c	-	template only	template content
+docs/case-studies/issue-41/data/rust-template-check-file-size.rs	f5eb668f5bea2a043c810163f6e506951fd1a2ea	-	template only	template content
+docs/case-studies/issue-41/data/rust-template-created-issue-url.txt	48194880154ae0f69a51822eee76d87e4f95bf3f	-	template only	template content
+docs/case-studies/issue-41/data/rust-template-file-tree.txt	b450b235bffc24455f31e6f0803fa339699bd019	-	template only	template content
+docs/case-studies/issue-41/data/rust-template-issue-40.json	252b8b76588b657cf639df12fca6a479ff248bd5	-	template only	template content
+docs/case-studies/issue-41/data/rust-template-issues.json	6da0d1785e2aaef43da001247d894f7989e5a846	-	template only	template content
+docs/case-studies/issue-41/data/rust-template-max-lines-search.json	fe51488c7066f6687ef680d6bfaa4f7768ef205c	-	template only	template content
+docs/case-studies/issue-41/data/rust-template-release.yml	e8b6fb77030f59ecbb748c3e98c2d1cdeba0e079	-	template only	template content
+docs/case-studies/issue-42/README.md	63c1cdeabfb47052b10f3003115185e53962d76f	-	template only	template content
+docs/case-studies/issue-42/data/ci-runs-branch.json	c4762b0ceeaf9f94548d6f0b0091907b8c61774c	-	template only	template content
+docs/case-studies/issue-42/data/issue-42-comments.json	68b41b48f493453376926ded7f77289a6f886b5a	-	template only	template content
+docs/case-studies/issue-42/data/issue-42.json	2141397162ffcddbbb1523094cc39d15ea96d034	-	template only	template content
+docs/case-studies/issue-42/data/js-template-file-tree.txt	b1155ad314a059cf5d88b4a2dfbe47eda3d0a833	-	template only	template content
+docs/case-studies/issue-42/data/js-template-pre-fix-head.txt	12d1272ba47453fba0e3753446e5995c16e8fc29	-	template only	template content
+docs/case-studies/issue-42/data/link-foundation-my-package-search.txt	b65cceb6b0cb36a42fd83c8d4df48bd785f921d9	-	template only	template content
+docs/case-studies/issue-42/data/link-foundation-package-name-search.txt	d06ee4f3368eb20ef0e3e20d8eaf7c51b47525af	-	template only	template content
+docs/case-studies/issue-42/data/pr-45-conversation-comments.json	fe51488c7066f6687ef680d6bfaa4f7768ef205c	-	template only	template content
+docs/case-studies/issue-42/data/pr-45-review-comments.json	fe51488c7066f6687ef680d6bfaa4f7768ef205c	-	template only	template content
+docs/case-studies/issue-42/data/pr-45-reviews.json	fe51488c7066f6687ef680d6bfaa4f7768ef205c	-	template only	template content
+docs/case-studies/issue-42/data/pr-45.json	d572a0d618c6e1dc0b55785879f47a4976e45d83	-	template only	template content
+docs/case-studies/issue-42/data/related-merged-prs-check-release-needed.json	d40584a362b598dfeeb83e256184502f8645a430	-	template only	template content
+docs/case-studies/issue-42/data/related-merged-prs-publish-to-npm.json	fa8fc68a81e4beb9b9f022f5a0177333804ba6a3	-	template only	template content
+docs/case-studies/issue-42/data/rust-template-ci-cd-findings.txt	c9006adf7c8151f39b1144cdf812d78b0bba3706	-	template only	template content
+docs/case-studies/issue-42/data/rust-template-file-tree.txt	4665a655c09cbc003d2d548813ccef33b55baec4	-	template only	template content
+docs/case-studies/issue-42/data/rust-template-head.txt	e0ae5c96230d55e2a0ece9aac2524f5dbb547148	-	template only	template content
+docs/case-studies/issue-56/README.md	5472a380d84ec531d7d65ad1636943fc98c47e9e	-	template only	template content
+docs/case-studies/issue-56/artifacts/universal-app-mobile.png	6b499c74e52dea4106193d97ddc7d4d9bfae6422	-	template only	template content
+docs/case-studies/issue-56/artifacts/universal-app-web.png	b556f7d42a15bd06f82aaef6dfd1870de4f0cd6e	-	template only	template content
+docs/case-studies/issue-56/data/actions-checkout-release.json	3c7f153d82affbb7e1ed3e8b75161d35ee4f12cf	-	template only	template content
+docs/case-studies/issue-56/data/actions-configure-pages-release.json	dd2331409299beef659c995a96db3b82faa6f667	-	template only	template content
+docs/case-studies/issue-56/data/actions-deploy-pages-release.json	8a030d8fc12159783ba91340b2bd3711cf2f95a1	-	template only	template content
+docs/case-studies/issue-56/data/actions-setup-node-release.json	7a12823d671c0b3a2ee8b749cfe678734d9e8724	-	template only	template content
+docs/case-studies/issue-56/data/actions-upload-artifact-release.json	3998d30979d81b2c61d57247e3899d754445d76e	-	template only	template content
+docs/case-studies/issue-56/data/actions-upload-pages-artifact-release.json	df8443358aa99a7c71471a3d6df3e93be68bdcf7	-	template only	template content
+docs/case-studies/issue-56/data/bun-test-final.log	7f61e2762301df34f507ee40defb04509e16bf01	-	template only	template content
+docs/case-studies/issue-56/data/changeset-status-after-stage.log	6125608d9786f91aeac648dd9746688792050569	-	template only	template content
+docs/case-studies/issue-56/data/check-file-line-limits-final-2.log	3b33ea202f2662158c856c13ced1bc062408a258	-	template only	template content
+docs/case-studies/issue-56/data/check-mjs-syntax-final-2.log	d4296eff7a16eef849cf690cf10dfa9d60591493	-	template only	template content
+docs/case-studies/issue-56/data/deep-sdk-capacitor.config.ts	39a98561bff5629cc2206ab202bc00ab70d5d45d	-	template only	template content
+docs/case-studies/issue-56/data/deep-sdk-electron-package.json	2e713ea0f6c7934d74db79a192d0834d4525e122	-	template only	template content
+docs/case-studies/issue-56/data/deep-sdk-file-tree.txt	57d07f56a204b060e44faa44e5c6407a1a1827d1	-	template only	template content
+docs/case-studies/issue-56/data/deep-sdk-gh-pages.yml	1df1ce27dbe53d4c58fe548f46cc342d1dde2761	-	template only	template content
+docs/case-studies/issue-56/data/deep-sdk-package.json	7c02a08faec43bfcf25d9a09d0904fc00a339480	-	template only	template content
+docs/case-studies/issue-56/data/deep-sdk-repo.json	0c711a4bfaa1f00e5c35174c504ef456d31b77c7	-	template only	template content
+docs/case-studies/issue-56/data/deno-test-final.log	86703126adb14c07cee07a801714cbd27a2e2668	-	template only	template content
+docs/case-studies/issue-56/data/example-desktop-package-final-2.log	7cedf02d2e323c1ff1f3c18e80ffb303703352cd	-	template only	template content
+docs/case-studies/issue-56/data/example-mobile-sync-final-2.log	fb1662b60a56ec7d3c22126fb1ed7ed229c8305b	-	template only	template content
+docs/case-studies/issue-56/data/example-web-build-final-2.log	14b2fda2a2d23c83da71fb40fecc7d38cc6fa39e	-	template only	template content
+docs/case-studies/issue-56/data/issue-56-comments.json	0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc	-	template only	template content
+docs/case-studies/issue-56/data/issue-56.json	3e08c4e2cadba2c5f41cd3f5e911a23097756d77	-	template only	template content
+docs/case-studies/issue-56/data/link-foundation-code-search.json	fe51488c7066f6687ef680d6bfaa4f7768ef205c	-	template only	template content
+docs/case-studies/issue-56/data/npm-capacitor-cli.json	d1a583dce4d4e36a420cc7882c53e652756704fd	-	template only	template content
+docs/case-studies/issue-56/data/npm-capacitor-core.json	d1a583dce4d4e36a420cc7882c53e652756704fd	-	template only	template content
+docs/case-studies/issue-56/data/npm-check-final-4.log	00404e50341b76d7c6642cb1efa4def388b0085f	-	template only	template content
+docs/case-studies/issue-56/data/npm-electron-forge-cli.json	ec4183d044e0ea534bbf7b747420e23ccf15ed53	-	template only	template content
+docs/case-studies/issue-56/data/npm-install-root.log	4e70da35565c29705d1d025e6b750905a531542a	-	template only	template content
+docs/case-studies/issue-56/data/npm-install-universal-app-node20-compatible.log	ecfa7964478025b50fd97214a9aebd8990418c3d	-	template only	template content
+docs/case-studies/issue-56/data/npm-test-final-3.log	888e10e42bbde4fefebe9af992d1f76a132ada66	-	template only	template content
+docs/case-studies/issue-56/data/npm-vite.json	8d95d054a7bfe783100d45eaa6b7cf5503e1176d	-	template only	template content
+docs/case-studies/issue-56/data/pr-57.json	248d3a3d43c49aa5adb8023b615ae6be3153a27e	-	template only	template content
+docs/case-studies/issue-56/data/recent-merged-prs.json	81c8e8cdfdc05540b902d561b79a293ae5753c6f	-	template only	template content
+docs/case-studies/issue-56/data/universal-app-test-before.log	144c79b0931e5930c5136952caaeb49382107566	-	template only	template content
+docs/case-studies/issue-56/data/universal-app-test-final-2.log	b29057aecee4cb8fa33bc7b7b0d369588e8f9248	-	template only	template content
+docs/case-studies/issue-56/data/validate-changeset-final.log	837a84ac2c1b92ec6f770f1805f0c8351ebd2ea7	-	template only	template content
+docs/case-studies/issue-56/data/vk-bot-desktop-build-renderer.mjs	8c1c30bc9ecc91f4fe8a17806a571966bdbe183a	-	template only	template content
+docs/case-studies/issue-56/data/vk-bot-desktop-electron-main.cjs	3b1bd5d146be2bcc75bb7ab7b2010aa53c2ee996	-	template only	template content
+docs/case-studies/issue-56/data/vk-bot-desktop-file-tree.txt	92352becc1a7fd772f14fb5caaf7656d9a316834	-	template only	template content
+docs/case-studies/issue-56/data/vk-bot-desktop-js-workflow.yml	090cb1790fbf183dbdb6f1e770a04a7043152637	-	template only	template content
+docs/case-studies/issue-56/data/vk-bot-desktop-package.json	4e13d7f1a4e8f8ad24aa7652b61216636f99acd6	-	template only	template content
+docs/case-studies/issue-56/data/vk-bot-desktop-repo.json	1c9bbc56fcb352985a43794d53a3657fabed6372	-	template only	template content
+docs/case-studies/issue-58/README.md	68c8f334e8d79c8e264c232953ec0ae66d999177	-	template only	template content
+docs/case-studies/issue-58/data/actions-configure-pages-release.json	d7edac730c22fb4fb34c0f51dde00bcf987cb994	-	template only	template content
+docs/case-studies/issue-58/data/actions-deploy-pages-release.json	f234bbe5d4b37bc7139ae5eb0c063cdecd45375e	-	template only	template content
+docs/case-studies/issue-58/data/actions-upload-artifact-release.json	3998d30979d81b2c61d57247e3899d754445d76e	-	template only	template content
+docs/case-studies/issue-58/data/actions-upload-pages-artifact-release.json	7813651e3bdbf058671a23674e57dc5fd77fd055	-	template only	template content
+docs/case-studies/issue-58/data/bun-test.log	41dbb38a2b60b96ec4649d66397c16a02a461e55	-	template only	template content
+docs/case-studies/issue-58/data/check-file-line-limits.log	3b33ea202f2662158c856c13ced1bc062408a258	-	template only	template content
+docs/case-studies/issue-58/data/check-mjs-syntax.log	d4296eff7a16eef849cf690cf10dfa9d60591493	-	template only	template content
+docs/case-studies/issue-58/data/checks-and-release-25733140225.json	e6ee8169579ffd7ffcabc2caa9f819b413277308	-	template only	template content
+docs/case-studies/issue-58/data/checks-and-release-25733140225.log	89176333af05dacd9e61d91c255fe14aab1da381	-	template only	template content
+docs/case-studies/issue-58/data/checks-and-release-25743983223.log	6977b0ce9647db319a394062cc045969aaa054c8	-	template only	template content
+docs/case-studies/issue-58/data/ci-run-25743983223.json	18fde5b129f00f12581516438d897ed479357bc7	-	template only	template content
+docs/case-studies/issue-58/data/csharp-template-file-tree.txt	d9d5a99a20d94c02448c1d204511122b8b5f23fd	-	template only	template content
+docs/case-studies/issue-58/data/csharp-template-release.yml	499b729cdb5811aa72d350eeddcf0f02663316f9	-	template only	template content
+docs/case-studies/issue-58/data/deno-test.log	4e95e9205a4b87598c421effa1f39ad1f7c9942e	-	template only	template content
+docs/case-studies/issue-58/data/example-app-25733140224.json	efbb9b42e3758516f9feb55d6227f52a457110aa	-	template only	template content
+docs/case-studies/issue-58/data/example-app-25733140224.log	c04157f00887b181dfdef47f1e7fb272e802f736	-	template only	template content
+docs/case-studies/issue-58/data/example-desktop-package.log	a31473070434ac735c0db8c514a37bb2eba431ed	-	template only	template content
+docs/case-studies/issue-58/data/example-mobile-sync.log	9c4d5ca53c3e5920c2d91322916f133f8497b814	-	template only	template content
+docs/case-studies/issue-58/data/example-web-build.log	751f367821563754645c88a66afdf5841400313c	-	template only	template content
+docs/case-studies/issue-58/data/issue-58-comments.json	0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc	-	template only	template content
+docs/case-studies/issue-58/data/issue-58.json	43d2fd3f08f90b8058dd33fd185194baa4ef3fa6	-	template only	template content
+docs/case-studies/issue-58/data/js-template-file-tree.txt	fc43d46a2c4459053b6a91ace927607dde4267bd	-	template only	template content
+docs/case-studies/issue-58/data/link-foundation-example-package-name-search.json	fe51488c7066f6687ef680d6bfaa4f7768ef205c	-	template only	template content
+docs/case-studies/issue-58/data/main-ci-runs.json	ec48d538bd319d15807f0522e74f61ccc0fd62ff	-	template only	template content
+docs/case-studies/issue-58/data/npm-check-final.log	cddd97e17a94b14621cfc02f3bf2d9caab8af99b	-	template only	template content
+docs/case-studies/issue-58/data/npm-example-package-name-view.json	f10c59fe6679986d1b6d1d438ff2c3cf7e189f9e	-	template only	template content
+docs/case-studies/issue-58/data/npm-global-install.log	260887b9e90b658a65b3f368460645e51156d0bf	-	template only	template content
+docs/case-studies/issue-58/data/npm-install-after-metadata.log	f0a4742a3e0436e9a943866a112389ab0f41f122	-	template only	template content
+docs/case-studies/issue-58/data/npm-install-universal-app.log	d255a7cb3eabaacc84795947fc658b04f3163734	-	template only	template content
+docs/case-studies/issue-58/data/npm-install.log	d32f92729c9c23ce52a83dcaf9c94b1f252cd414	-	template only	template content
+docs/case-studies/issue-58/data/npm-pack-dry-run-final.json	523433b559cc79ee47c422537a613cb2a4a0984a	-	template only	template content
+docs/case-studies/issue-58/data/npm-test-2.log	63551cf4220a04ff91aed19395332db34c5b6d5a	-	template only	template content
+docs/case-studies/issue-58/data/npm-whoami.log	ea0af632f5ca3ceb7cdda8d20698d9760946292b	-	template only	template content
+docs/case-studies/issue-58/data/pages-enable-result.json	bd113afcdcd98aa31e53819fc774f40dd6f3702f	-	template only	template content
+docs/case-studies/issue-58/data/pages-status-after-enable.json	bd113afcdcd98aa31e53819fc774f40dd6f3702f	-	template only	template content
+docs/case-studies/issue-58/data/pr-57.diff	8f15847b04dfe66e4434c8ba424b70c3c756567b	-	template only	template content
+docs/case-studies/issue-58/data/pr-57.json	ac38dc02634d0c8c60f563ffd01208239773bea5	-	template only	template content
+docs/case-studies/issue-58/data/pr-59-conversation-comments.json	0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc	-	template only	template content
+docs/case-studies/issue-58/data/pr-59-review-comments.json	0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc	-	template only	template content
+docs/case-studies/issue-58/data/pr-59-reviews.json	0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc	-	template only	template content
+docs/case-studies/issue-58/data/pr-59.json	959bb6287d292120ab307096f741385de4fa2376	-	template only	template content
+docs/case-studies/issue-58/data/python-template-file-tree.txt	e0b8bb5a2d8e4060cef27c06f456570356094e07	-	template only	template content
+docs/case-studies/issue-58/data/python-template-release.yml	c8999ba00878ebbe3c90efeedbe1787708e6937b	-	template only	template content
+docs/case-studies/issue-58/data/regression-after-2.log	151748754dbfc0a63ebb2f7a8b50541f83b734fb	-	template only	template content
+docs/case-studies/issue-58/data/regression-after-3.log	753b1ddac2d1d3892e8de12f5786f34f6182c408	-	template only	template content
+docs/case-studies/issue-58/data/regression-after.log	c839b5158267e8a21817155392cece119a33321b	-	template only	template content
+docs/case-studies/issue-58/data/regression-before.log	1095318176f1a5c9a32c4449fd18ca9950da6603	-	template only	template content
+docs/case-studies/issue-58/data/rust-template-file-tree.txt	a2207248efbca0d35b0cb76d61c3231f8a8ef4d5	-	template only	template content
+docs/case-studies/issue-58/data/rust-template-release.yml	c3afcd9223549f041c824682f5f1e465454408e4	-	template only	template content
+docs/case-studies/issue-58/data/secretlint.log	e69de29bb2d1d6434b8b29ae775ad8c2e48c5391	-	template only	template content
+docs/case-studies/issue-58/data/validate-changeset.log	e839af906d428243448fcc2b3861c63600426f58	-	template only	template content
+docs/case-studies/issue-65/PROPOSAL.md	-	331f449541d254543aa5eac36806be4ac53d2ba3	project only	project content
+docs/case-studies/issue-7/BEST-PRACTICES-COMPARISON.md	16d3820926b0c7ed9dfa24e60a76874924766771	-	template only	template content
+docs/case-studies/issue-7/FORMATTER-COMPARISON.md	89daa474e1760ccf43c3a7165b28fdee9beb65ff	-	template only	template content
+docs/case-studies/issue-7/current-repository-analysis.json	149f113a42b073f46ca5adfeb921b58496ce9235	-	template only	template content
+docs/case-studies/issue-7/effect-template-analysis.json	5be40318ed4346f5c649d6522a56a510f748df52	-	template only	template content
+docs/case-studies/issue-72/manual-release-automation.md	-	91b087634e7f1b93313e533850ae125f9b6c3acd	project only	project content
+docs/case-studies/issue-75/CASE-STUDY.md	a35f798b0ea8c9096af5a87c43e69a685bd6914b	-	template only	template content
+docs/case-studies/issue-91/issue-91-root-cause.md	-	2f91d3443e54a34a068ccb3cb8db72a72ff30818	project only	project content
+docs/case-studies/issue-91/issue-91-solution-design.md	-	1a157827550d25a9ef7e32fb077b8ec678906839	project only	project content
+docs/case-studies/issue-91/npm-settings-screenshot-fixed.png	-	7ffa7a9b44ccc8774d565299eff95a8c9084ed4a	project only	project content
+docs/case-studies/issue-91/npm-settings-screenshot-original.png	-	b869f61c47a346d4fb2f9e8231e852509c3b64c9	project only	project content
+docs/case-studies/issue-91/npm-settings-screenshot.png	-	b869f61c47a346d4fb2f9e8231e852509c3b64c9	project only	project content
+docs/case-studies/issue-91/npm-trusted-publishing-failure.md	-	b9cc7513e3bb0c8eea6029a71dd961557b3a65d9	project only	project content
+docs/case-studies/issue-93/README.md	5de1150eb8ebb885918fd9ec8cb3d34d40fac2d5	-	template only	template content
+docs/case-studies/issue-93/data/ci-runs-issue-93.json	742e2e9f640f278c890516651c20c3ee26a41caf	-	template only	template content
+docs/case-studies/issue-93/data/issue-93-comments.json	25394c426f708f978389b2923d74cccccf001c69	-	template only	template content
+docs/case-studies/issue-93/data/issue-93.json	2d0c7d145cf5983e1c7b43111d1a5cd762da7606	-	template only	template content
+docs/case-studies/issue-93/data/link-foundation-eslint-rules-search.json	3ea08ad5af43f807c727da6d6c6b3f0272aa2f11	-	template only	template content
+docs/case-studies/issue-93/data/link-foundation-no-changelog-comments-search.json	fe51488c7066f6687ef680d6bfaa4f7768ef205c	-	template only	template content
+docs/case-studies/issue-93/data/merged-prs-case-study.json	50b5127bb8f9890a1d407faa2c805cc8a5ae5817	-	template only	template content
+docs/case-studies/issue-93/data/merged-prs-eslint.json	f52ac36d8fa125e0c642ff9a069c922f3cd74a8c	-	template only	template content
+docs/case-studies/issue-93/data/npm-search-eslint-changelog-comments.json	ac0b2cf4cc398036063f50eba5f283a480dabca5	-	template only	template content
+docs/case-studies/issue-93/data/pr-94.json	4f5ed51a77375763a758d52ae27cdc1046c33961	-	template only	template content
+docs/case-studies/issue-96/npm-trusted-publishing-failure.md	-	52cd1eef919b08dd2229c926ac154115558cebe6	project only	project content
+docs/issue-273-analysis.md	7923ebcf0a88baa0bd297318a1c887fc8271a6bf	-	template only	template content
+docs/issue-287/plan.md	ee0752c5951064a352822750c26d8784536901fa	-	template only	template content
+docs/issue-287/research.md	d3257e3aac6d5f44ff4fcb560bc2c294279cd1d2	-	template only	template content
+docs/issue-287/verification.md	78175bfbc65283d263de2790b26d998b5103437b	-	template only	template content
+docs/issue-292/plan.md	aa2f23637ffff489dc64086b1a50849abd41e676	-	template only	template content
+docs/issue-292/research.md	c9bdbccc230277896c43d62f3e86bba6bc4575f3	-	template only	template content
+docs/issue-292/verification.md	b4f2d77ba99b52ab66670a5bb1ded76a449b4afb	-	template only	template content
+docs/issue-308-analysis.md	cd3e42f05f745904dc2e4304e8a612b180f94098	-	template only	template content
+docs/javascript-first.md	627c377645d77245f7b55c615863f6f5babb6c75	-	template only	template content
+docs/screenshots/example-app/example-app-en-dark.png	fc2e45055e40cb1029770ebfc2ee3341e8b9786e	-	template only	template content
+docs/screenshots/example-app/example-app-en-light.png	fc2e45055e40cb1029770ebfc2ee3341e8b9786e	-	template only	template content
+docs/screenshots/example-app/example-app-ru-dark.png	fc2e45055e40cb1029770ebfc2ee3341e8b9786e	-	template only	template content
+docs/screenshots/example-app/example-app-ru-light.png	fc2e45055e40cb1029770ebfc2ee3341e8b9786e	-	template only	template content
+docs/screenshots/example-app/example-app.png	fc2e45055e40cb1029770ebfc2ee3341e8b9786e	-	template only	template content
+eslint-rules/no-changelog-comments.js	9dc728dcb49f87cd306006ba550a3abe40be2ec1	-	template only	template content
+eslint.config.js	195debf0fa2358aab6e862416956a75f97762b76	0a931ccaf256d32877570661044be72f5a0933c3	different	project implementation
+examples/basic-usage.js	714025b9b45a4fdfd2524ce6b162249b05d2a54c	-	template only	template content
+examples/bun-example.test.js	-	c913dc98d2abe0ef68fa6ed3a0fcc3fa17daf4b2	project only	project content
+examples/deno-example.test.js	-	90600e003b827eb561a62b8d4bdd4e7c50917661	project only	project content
+examples/javascript-first/Dockerfile	6c55110d6db846bc6830c9b3fb3719f1b0feb73e	-	template only	template content
+examples/javascript-first/README.md	2ab0ac2329f20afbf97fd796cf108d72b9fdcea1	-	template only	template content
+examples/javascript-first/cases.json	c1e7278e1dfe2ef77a9e2d6e791e206654cf1b62	-	template only	template content
+examples/javascript-first/check-parity.mjs	05ec9793c618131a7bb79780007170a88cc11278	-	template only	template content
+examples/javascript-first/generate.mjs	c233e445164139b4f97673bd84501c8957603ad0	-	template only	template content
+examples/javascript-first/generated/lib.rs	855189f0f68bdca87bcdae081ec33ea6101f3974	-	template only	template content
+examples/javascript-first/generated/typed-ir.json	c160e440592961f5986e524f3ef6eedd342609b7	-	template only	template content
+examples/javascript-first/inventory.json	b15d93e2cc60ee8715845e924c9844714191f4ac	-	template only	template content
+examples/javascript-first/native-check.mjs	b17cffa83f65416028754343413715ffc1b1aafc	-	template only	template content
+examples/javascript-first/native.mjs	101e32ee7a0a868bd0e249a1d1a2694d2851dfe0	-	template only	template content
+examples/javascript-first/pins.json	f3f1c548411c54bb072a7d114f29cbedcbe5a5a2	-	template only	template content
+examples/node-example.test.js	-	f93375d24c127ec2a8e6eea9fa2260ff1efac380	project only	project content
+examples/test-options.test.js	-	3eafc4c72a0a156ecf31b7799eddf3eff726138f	project only	project content
+examples/universal-app/README.md	568bc892960cb0d62e9774c29e80200d95a8d8f2	-	template only	template content
+examples/universal-app/capacitor.config.json	9d8ec491b62efedc0e47be610b3d57e71d6c1d96	-	template only	template content
+examples/universal-app/compat/README.md	ab041ea206cdee963d595b18b4cf90b3edc88f43	-	template only	template content
+examples/universal-app/compat/temp-rimraf/index.cjs	6d0dedfb0eb1ede54fdb1ac03e16bd0a70e2a0a3	-	template only	template content
+examples/universal-app/compat/temp-rimraf/package.json	9d36b0ab0509048de71debaa785ed45bd7568a28	-	template only	template content
+examples/universal-app/electron/main.cjs	141cb19585cee1b6594c10cab49c66a3d5a5c226	-	template only	template content
+examples/universal-app/electron/preload.cjs	285d7f319e718e893796e4d385e5314ad079f303	-	template only	template content
+examples/universal-app/index.html	2c0ba45de0e5c0a07e129aa7882394a68799e8dd	-	template only	template content
+examples/universal-app/package-lock.json	da19c3acc7e391cfa356f799d22a83b0065a00e6	-	template only	template content
+examples/universal-app/package.json	c390af4cd19f4e3ad6c7764a78c0441d2d1e62a5	-	template only	template content
+examples/universal-app/public/favicon.svg	68d6a43a251ee84b8bea4db2db4f9d56141a17e8	-	template only	template content
+examples/universal-app/src/App.js	8152275269a507524f1149347e2505ce96d894b1	-	template only	template content
+examples/universal-app/src/main.js	0d76e39ad43a22879738c5b14e2fcd072109bfcc	-	template only	template content
+examples/universal-app/src/styles.css	7b08a2da6d7442ff063d49c1c2c52c22ec8e9124	-	template only	template content
+examples/universal-app/vite.config.js	6782d92633f1a7b0093f1bf78fd8373546370d87	-	template only	template content
+experiments/BUN_TEST_INVESTIGATION.md	-	2a6ffcfd1cb7b2804500dbe9c40a708ccfe51311	project only	project content
+experiments/budget-runner-demo.sh	a513fb49374bba3e3588d0aa53ba1b4530fadc6d	-	template only	template content
+experiments/bun-detailed-test.test.js	-	3796e936c8b698be0646d2832dae210146c60b14	project only	project content
+experiments/bun-discovery-test.test.js	-	6cbfbf4465d7045d8b95c2df59e70bd1cfe2ef5d	project only	project content
+experiments/bun-timeout-test.test.js	-	3aa818ee6d1991e3555959f7f9d035c9d8c736b5	project only	project content
+experiments/ci-lockfile-probe.mjs	0002ad9cf3d180183de0f26c768dbf721c8d8446	-	template only	template content
+experiments/cli-options-splitting/README.md	-	f36a665bf8d297c41af7ac27f7db91545df1ef4b	project only	project content
+experiments/cli-options-splitting/demo-double-dash.mjs	-	930af221123fc93065c92909c47783f2c1cdf5d1	project only	project content
+experiments/cli-options-splitting/demo-env-variable.mjs	-	d3b6e94e07b792fc0ae20772315f323b3155eefc	project only	project content
+experiments/cli-symlink-probe.mjs	007524bf265354e998db35438d4c68f1f2dbcad4	-	template only	template content
+experiments/codemod-visible-skips.mjs	ae85c61ac20658ecba3896d6e19a5aa9815647f8	-	template only	template content
+experiments/command-stream-issue-draft.md	-	ad8e696314b788658964137e9a0ef59aac769526	project only	project content
+experiments/conversion-test.test.js	-	5decc8979958def1716685fe285246f505ffe2ee	project only	project content
+experiments/enable-auto-merge.sh	-	87a4a37c8391a7c778f8414051bab236deccc433	project only	project content
+experiments/find-conditional-tests.mjs	f704776f2d9595bb4349b8990170119b03cf23cb	-	template only	template content
+experiments/issue-129/test-command-stream-quoting.mjs	-	3030cda338b9b6b54f5e4b837c5fbef73a329f71	project only	project content
+experiments/issue-129/test-quote-stripping.mjs	-	69ca2aa839cd77230a94357753c0db0521da96de	project only	project content
+experiments/issue-141-multilang-ignore-list.sh	00331c624223ec8f143abea74face6877971b797	-	template only	template content
+experiments/issue-150/native-node-compat.fixture.mjs	-	1e8b10dd74c0acd48a0bda822620b910d8811ce3	project only	project content
+experiments/issue-150/types.ts	-	4cb9a7dfa9143efce518adc55dfeb6281023e496	project only	project content
+experiments/issue-150/verify-runtime.mjs	-	e20201882fcb8a6c18c0c23f7901962f402ebd02	project only	project content
+experiments/issue-203-changesets-version.mjs	d6aec03764792642e0070255af9046a0011bcd16	-	template only	template content
+experiments/issue-212-regressions.mjs	a375f91d0130ba1dbfed402b9f654bbca5240b82	-	template only	template content
+experiments/issue-212-secretlint.mjs	94ff3e4a5add07ec391672fd132bcad9f67e28eb	-	template only	template content
+experiments/issue-216-ci-fixtures.mjs	3b1d333847ef99e485615bbbbb6832945ba6625d	-	template only	template content
+experiments/issue-216-release-dry-run.mjs	dfc167e13ea105c86d336b932be9ea875ebf2464	-	template only	template content
+experiments/issue-230-plan.md	03dfbeee7f39c7aec6c55d8445252a0b9842104d	-	template only	template content
+experiments/issue-254-plan.md	245c16700e638dbe93df4e9e8c592803e4e0c641	-	template only	template content
+experiments/issue-262-crlf-checkout.mjs	92f2aab674032068719bd7001bbd4b149a42d73c	-	template only	template content
+experiments/issue-273-large-pr.mjs	1b66954ffb981828906be1b64739ebb67a9e4f3a	-	template only	template content
+experiments/issue-273-offline-release.mjs	dc6dc4bc927590c6f17a84e0d27223d0f1679c40	-	template only	template content
+experiments/issue-273-plan.md	b5172de227cf576223ed7b4213855f5d53336c82	-	template only	template content
+experiments/issue-273-release-fixture.mjs	ec4df5ecb8b7bb42fc2530123a69468a74d204ce	-	template only	template content
+experiments/issue-275-deno-allow-scripts.mjs	177357c779e74b4cb9e256087278ad18c1fee914	-	template only	template content
+experiments/issue-275-deno-native.mjs	b91be1fcffee8319867f22ac412dc8a3983e6186	-	template only	template content
+experiments/issue-275-desktop-apis.mjs	4cf1885a60e6b8d6f85a57f6272a6192fec18856	-	template only	template content
+experiments/issue-287/reproduce.mjs	d5ee274d2b3d19a03c5cb80002ad5cc322c27cc8	-	template only	template content
+experiments/issue-299/verify-compressed-scan.mjs	2907201f9610bd4983f27e7d315ae033d4da8a53	-	template only	template content
+experiments/lino-arguments-bug/issue-report.md	-	dfe76a595769aab81f55ce23a39986afdba44068	project only	project content
+experiments/lino-arguments-bug/minimal-repro.mjs	-	5ddd327a54b402bdc9a29cd1f4d407f0bb29ee7b	project only	project content
+experiments/lino-arguments-bug/proposed-fix.md	-	3cb2ea49b3e1e9ff950ee4385d3534e1b9543b2b	project only	project content
+experiments/lino-arguments-bug/test-version-conflict.mjs	-	86a2dbf658235fd8528e98df57a90584ad93b946	project only	project content
+experiments/release-notes-fixture.mjs	207e3308ae36ed715adf44c6ba7e24b71843aea0	-	template only	template content
+experiments/simulate-workflow.sh	-	dec152fe2309f53a14bcfdcd5f6dd52eb30b505e	project only	project content
+experiments/test-auto-merge-check.sh	-	2dab391ae61246c9c4f8fcd8394c8e247eecc48e	project only	project content
+experiments/test-changeset-creation.sh	-	86a27382eff83399636f4dd7f0a09d50f758ae55	project only	project content
+experiments/test-changeset-scripts.mjs	7eea8c9f3196cccc54540baf7caa619ea9b68e82	-	template only	template content
+experiments/test-changeset-validation.sh	-	aabe543f833210053c9c7fa1b1c423a11680173e	project only	project content
+experiments/test-changeset-version.sh	-	77949c469f3dedcda871f92f0feabadee546d256	project only	project content
+experiments/test-check-release-needed.mjs	43298882d8170a590eafee8621f670ad2510888a	-	template only	template content
+experiments/test-command-stream.mjs	-	1a012343a143598a3e0aab42a50fb926329be84c	project only	project content
+experiments/test-create-release-fix.mjs	-	6765132d7d3587fc9567008bc23ec4a399ce3285	project only	project content
+experiments/test-detect-changes.mjs	e8fb3782f855d8dd754367cc57d8fc19ffbc7056	-	template only	template content
+experiments/test-exact.sh	-	72cd28262e2274865a1cee40900d5418362f84ae	project only	project content
+experiments/test-failure-detection.mjs	7a8cad0d18031279e30f09ee05c908a6a1bb3088	-	template only	template content
+experiments/test-format-major-changes.mjs	309f0f0404fb09ebfce30a920bc9ad908b50a6ca	-	template only	template content
+experiments/test-format-minor-changes.mjs	a45d6136cf9bee1fa2137c7bb087c2db4856afa8	-	template only	template content
+experiments/test-format-no-hash.mjs	db9c50d2cd738a243f87518013c72da1876f2842	-	template only	template content
+experiments/test-format-patch-changes.mjs	38b0e4688533323efcc55fc65c16f7470f174f0d	-	template only	template content
+experiments/test-format-release-notes-parsing.mjs	-	13ee0a71562eb68363ef88b945d363b5f5cf2ce6	project only	project content
+experiments/test-format-release-notes.mjs	-	3fe47c6472fe396913367cfe656fabea9e9e6d86	project only	project content
+experiments/test-instant-bump/CHANGELOG.md	-	0b299bb31a8168f9738d69e7abd22a088692f199	project only	project content
+experiments/test-instant-bump/package-lock.json	-	3d1fe4a70e48a53586fac6975705b5973be5604d	project only	project content
+experiments/test-instant-bump/package.json	-	de77429cd1eed9facdc78b1b16bb1a934044c1a7	project only	project content
+experiments/test-issue75-buildx-mirror-fallback.sh	938af0db68fc89101a96230d77a24821617e06c7	-	template only	template content
+experiments/test-jq-null.sh	-	bc68db8f3d4c52acf82842f9b04d8b67530a3e15	project only	project content
+experiments/test-lino-arguments-ci.mjs	-	548892be42bab6eec8bf5c3f7b37450ff3de7dad	project only	project content
+experiments/test-manual-parsing-workaround.mjs	-	edce98ee410049e19cbf0849348836940bfb492d	project only	project content
+experiments/test-multiline-formatting.mjs	-	a7c73ccb419694a9ad82a810adf64e97011f980c	project only	project content
+experiments/test-package-lock-sync.mjs	-	bd9754d3d6d8e9cc560b2799b08a128fce69e5c7	project only	project content
+experiments/test-pattern.sh	-	61799db566302e4a140a0ea7c44c41c1658f9eb9	project only	project content
+experiments/test-pattern2.sh	-	41d3722ef44534100db4804064bd54753649fe40	project only	project content
+experiments/test-publish-check-fix.mjs	-	ce7cef892d2738574e0f88f2e843a5c17fa9aa61	project only	project content
+experiments/test-quote-cleanup.mjs	-	3723d96cd468e260bd1ee7c53b11bd382be8d7b7	project only	project content
+experiments/test-regex-patterns.mjs	-	22c0152ee73480256bfa312164f630147b5fa342	project only	project content
+experiments/test-release-formatter.mjs	-	0d07b5c7331b95f11704dae7af19b677cbc53a7d	project only	project content
+experiments/test-release-version-with-lino-arguments.mjs	-	6d2ceb8adb234613cafd10e1d27352a46be86898	project only	project content
+experiments/test-skip-pr-detection.mjs	-	9f60a05121491994c2559420a33d448405658bb6	project only	project content
+experiments/test-triple-quote-issue.mjs	-	0ff0e17606709418c744dc864561e9053c512e17	project only	project content
+experiments/test-version-extraction.mjs	-	a5c1a0a5a69185d21bea0c22d2feda95e5a11fca	project only	project content
+experiments/test-version-script.mjs	-	b85f6ca0c39e0e8de9a6514410867f49b8b6964e	project only	project content
+experiments/trace-changeset-fixture.cjs	e03f113d55fdbf9ba423e5b6bc39f1e248e0a5e4	-	template only	template content
+experiments/use-m-cdn-unreachable.mjs	24cb1d67977932cf409735cd7223cc3b7fbc7af5	-	template only	template content
+experiments/verify-fix.sh	-	39aca5153f51c9cb98a30aa198e0d6d2faa905ee	project only	project content
+package-lock.json	a2711af29c07bcbe0507cb4ffda4fcc6ae82db65	787f2f956450897424a03f1d501882aacc533a93	different	project implementation
+package.json	a28c00e534ce3d06cd8f76ef64062cd816dfd83e	d3be4d97a30309f43616213882074f65bf73c666	different	project implementation
+script-argument-audit.md	-	833812ed928dbbf1ca064ee6cee568c5ec280524	project only	keep project file
+scripts/artifact-files.mjs	a28fa87fe9fed6ba77c39132a48b79eef1f03ef1	-	template only	no artifact input between jobs, diagnostic uploads only
+scripts/artifact-transport.mjs	e4d14c3d2b9f037cadf33e4b9835f71df5766d21	-	template only	no artifact input between jobs, diagnostic uploads only
+scripts/bootstrap-dependencies.mjs	790bcacdab36c0b1edcbd4f78572fb2673010b6f	-	template only	npm ci on Node 24 with locked project tools and normal npm fetch retries
+scripts/changeset-version.mjs	a07876423c4b585c2f0a807f4531bece8dcf5b9c	856b31f010f7fce29e63c7d6cfe8463189c87585	different	project implementation
+scripts/check-artifact-archive.mjs	ac5f5a80bc878d55f03bb4fe9534cb6c008ae3ac	-	template only	no artifact input between jobs, diagnostic uploads only
+scripts/check-bun-coverage.mjs	-	878de87fa6441fef0a1abb4f0aef4d318d7fb228	project only	project implementation
+scripts/check-changesets.mjs	30c0025a9dc708f3493b1f4c224c178a751669c9	-	template only	scripts/validate-changeset.mjs + simulate-fresh-merge.sh
+scripts/check-ci-workflows.mjs	2f4926339bf16062d17c31f889a0f466445c21aa	-	template only	release.yml and experiments/ci/workflows.mjs
+scripts/check-codeql-results.mjs	58b4538ae86a63b0f8f5a9bd8c04dcd7e0f1a4f6	-	template only	same as template
+scripts/check-deno-coverage.mjs	-	1bb82e5f45cabfc501eb0d80763e1e4934171143	project only	project implementation
+scripts/check-dependency-graph.sh	12869c2a7a92859c4b5fc5236e004ae7aaa3a43f	-	template only	project implementation
+scripts/check-deprecated-packages.mjs	d7f138f9b90c83a08275f446e1554aac7b78c550	-	template only	reuse in release.yml quality and weekly maintenance
+scripts/check-desktop-compat.mjs	aa3871190604ebe3bdc1654b61865f20f9a081fa	-	template only	template demo, desktop, Pages, container or preview only
+scripts/check-desktop-payload.sh	f1eff16d2193af01dff4006b1be4e760f2ff6eb3	-	template only	template demo, desktop, Pages, container or preview only
+scripts/check-docker-build.mjs	3a84cba25c6fe44f2222e2a083cf2fd3c02dc8e1	-	template only	template demo, desktop, Pages, container or preview only
+scripts/check-docker-publish.mjs	e2793f140c2302c7ee811238dfa59b52a3655911	-	template only	template demo, desktop, Pages, container or preview only
+scripts/check-file-line-limits.sh	2945a339462828efaa7f23c283abf6f9629979cd	-	template only	check-file-size.mjs and README checks
+scripts/check-file-size.mjs	-	65f15a83c56bf936320c9e775d234be7aa3a3b50	project only	project implementation
+scripts/check-javascript-syntax.mjs	50bcc5761f0514e3e2a7897b46607893812859a8	-	template only	ESLint and Prettier on the complete single package and staged paths
+scripts/check-mjs-syntax.sh	7af8da0283cb10c608f93f4607f6cdd1d2c2b4f1	-	template only	ESLint and Prettier on the complete single package and staged paths
+scripts/check-node-coverage.mjs	-	b8d42b1d0aa16c027b9131ae12d2e557d5074f87	project only	project implementation
+scripts/check-npm-tarball-size.mjs	4e1e48ec7f75e5f0f531d502e513b1371b33e877	-	template only	scripts/check-package.mjs and package files list
+scripts/check-package-manager.mjs	426d26b0e8f004f53d8e9e0f7431cd5edbd0459b	-	template only	npm ci on Node 24 with locked project tools and normal npm fetch retries
+scripts/check-pages.sh	37890814ddcebf3bfd34acbef8ccec7c332a967c	-	template only	template demo, desktop, Pages, container or preview only
+scripts/check-pipeline-status.sh	ba3bf8247b48966a965431f225df0fe8945cbbc8	-	template only	release.yml and experiments/ci/workflows.mjs
+scripts/check-preview-tools.sh	801efa9013f50bfc5d3c9d720bf17c92f1b9fb1a	-	template only	template demo, desktop, Pages, container or preview only
+scripts/check-release-identity.mjs	ab2e8a35d0bc5baa4c34fc04ba83b562ecbbc7dd	-	template only	version-and-commit.mjs plus lock guard and release job
+scripts/check-release-needed.mjs	4e3e6c7d45628226939d2c4ecc61897ee7eafa50	-	template only	registry.mjs and release scripts
+scripts/check-required-docs.sh	b099b07d23dad405aa6927d1c73dde8faa6ac8fd	-	template only	check-file-size.mjs and README checks
+scripts/check-secrets.mjs	1fb4867d6ad372e93f2c5e18bd698b9573bce2a9	-	template only	project implementation
+scripts/check-staged-formatting.mjs	d22ff2c0a49af834f50e7ab0cbb6cd12ad611d51	-	template only	ESLint and Prettier on the complete single package and staged paths
+scripts/check-status-gate-covers-all-jobs.mjs	b57d8afd3ec80f508aeaca05b530331f923140f9	-	template only	release.yml and experiments/ci/workflows.mjs
+scripts/check-stored-analysis.mjs	d467dc0775d870ccff1c5c66757632c749c0404d	-	template only	same as template
+scripts/check-tool-freshness.mjs	101d909dfb16f8017342142885387897af60e1a2	-	template only	workflows.yml and Dependabot
+scripts/check-version.mjs	3a9bd1e183814099dd4c5b434c485954d2c22249	-	template only	scripts/validate-changeset.mjs + simulate-fresh-merge.sh
+scripts/check-web-archive.mjs	cc8cfce9430e2fa898ebb908b4d6862abba84195	-	template only	template demo, desktop, Pages, container or preview only
+scripts/create-github-release.mjs	3f57b220673bd70d4207f8cd9de17dfa1d7961d1	7cc0ae0fc4d9d1ee01a2c805f218e6bfdc83c25f	different	project implementation
+scripts/create-manual-changeset.mjs	5a80b404959833797fc049f92841708e4904bddf	6e36ab6429e5e332dc9c2cc30428d3d9aa7df43f	different	project implementation
+scripts/debug-print.mjs	53b2764cce14c73e0d53000188237e5ce8cc6f0d	-	template only	Node child_process and opt-in CI diagnostics
+scripts/deploy-pages.mjs	b2b46fbaed024612dd705d5f4441b2956f66cd37	-	template only	template demo, desktop, Pages, container or preview only
+scripts/detect-code-changes.mjs	50752f5d45ccd5186d58f59bc325fb6badc5f933	-	template only	scripts/validate-changeset.mjs + simulate-fresh-merge.sh
+scripts/format-github-release.mjs	b2f191d4d09443a97c1f79a8bd26195e4383c0b2	d40a20c3c5ef8a66f5b696769bf8d3fc87d5f3ad	different	project implementation
+scripts/format-release-notes-helpers.mjs	215442cc3fe5f9ac55fbdc8720b7ef6bfccf0c81	-	template only	registry.mjs and release scripts
+scripts/format-release-notes.mjs	8fbf2ff1d623b25586234184cfe3190241510461	fe4b784be95e777dff3ef6cf0f5edbec98cd58b2	different	project implementation
+scripts/github-actions-log.mjs	d90597feb62e70bef29485e75b2a0d98a626ea42	-	template only	Node child_process and opt-in CI diagnostics
+scripts/github-api-evidence.mjs	780d48ab99982d7400843d33cb270d40d84a241f	-	template only	Node child_process and opt-in CI diagnostics
+scripts/github-api.mjs	24ca7a9cb1fa0f6461a79b534e58a87ad9ce11a0	-	template only	project implementation
+scripts/github-release-state.mjs	c16fa2b462e2d24a9c81e214b2876eaffc5405e2	-	template only	registry.mjs and release scripts
+scripts/green-base.mjs	056f8afba002a1c03de0deebb7683d2f56ed24b8	-	template only	single package, full main runs, no push diff baseline
+scripts/install-git-hooks.mjs	9614f18251884a936111f3ea5a1e59106bd9a7f7	-	template only	npm ci on Node 24 with locked project tools and normal npm fetch retries
+scripts/install-lychee.sh	c6d6e394cc6b693ace401ad2b24c4fff86f6d8c8	-	template only	same as template
+scripts/instant-version-bump.mjs	c37488560db5e8a3c5da5b2070e26fef5f2942c9	38da49260d6dbf7cfc77852b9fe2f145d50618e8	different	project implementation
+scripts/js-paths.mjs	0f124c98d313c846c07559b24c6eeecd70030bf3	-	template only	ESLint and Prettier on the complete single package and staged paths
+scripts/land-via-pull-request.mjs	8f63a4c9ac0d686c3c97ac669c427b1a282d158c	-	template only	no auto-landing release PR, version metadata pushed by bot
+scripts/lint-changed-files.mjs	2505bfe1dbfdd2cd7006f86bce4e1b6927b35556	-	template only	ESLint and Prettier on the complete single package and staged paths
+scripts/lint.mjs	c49007bf08fd7e5267e6d2c7e27021eacf8772cf	-	template only	ESLint and Prettier on the complete single package and staged paths
+scripts/lychee-report.mjs	d73eea5534ced7438b2f6da5d9db3206ea02bc26	-	template only	reuse in release.yml quality and weekly maintenance
+scripts/markdown-lines.mjs	cdb51517aee0536b4bdab37bfa6ea0cc30bb9956	-	template only	check-file-size.mjs and README checks
+scripts/merge-changesets.mjs	d6d6c0295c8c4ff2348b69c248665bd3e493f31e	-	template only	scripts/validate-changeset.mjs + simulate-fresh-merge.sh
+scripts/npm-audit-report.mjs	77c3342d150610a7cd39c3cb9b9debb7c182de27	-	template only	reuse in release.yml quality and weekly maintenance
+scripts/npm-registry.mjs	65b1170e824a1c8bd6d225ab01b69f276da57b83	-	template only	registry.mjs and release scripts
+scripts/package-info.mjs	2fc44bd2cb2e4f2b284ad8026b78e7194b9fc514	-	template only	scripts/check-package.mjs and package files list
+scripts/pr-comparison.mjs	ecf5a8d60f4f0fd515f578ab1a0b9fd44a6003fe	-	template only	scripts/validate-changeset.mjs + simulate-fresh-merge.sh
+scripts/preflight-credentials.sh	891cb1dfc3e60eb4bad1551fc47c1dc86a4f2e8b	-	template only	version-and-commit.mjs plus lock guard and release job
+scripts/prepare-commit-msg.mjs	-	fa5915b385e43637075020dc5998d82225be6891	project only	project implementation
+scripts/preview-paths.mjs	9bf74a1235b859817ddcc4fc5a059ce19661db3d	-	template only	template demo, desktop, Pages, container or preview only
+scripts/publish-failure-classifier.mjs	d15b0908d11639e7bb69d1c3823737ed314cb783	-	template only	registry.mjs and release scripts
+scripts/publish-retry.mjs	9e4671ab90d8c306f61921a87e01e0afb2c9f768	-	template only	registry.mjs and release scripts
+scripts/publish-to-npm.mjs	c7e9028b61af1ec3d42729b2da95e061a4bb1aed	3bc85a27c5dd599c95aec7fad5521719b04acbbb	different	registry.mjs and release scripts
+scripts/push-failure-classifier.mjs	aeb7705c50012e8b850675abb250617d7b92d2d2	-	template only	version-and-commit.mjs plus lock guard and release job
+scripts/push-main-with-rebase-retry.mjs	d2d85712ad0e235e717f961cbcc72e51e72ff79e	-	template only	version-and-commit.mjs plus lock guard and release job
+scripts/read-job-cancel-in-progress.sh	ca5b4915df3fe8295fb0328d5a742903ca932fdb	-	template only	release.yml and experiments/ci/workflows.mjs
+scripts/recheck-broken-links.mjs	ed7d8e34b680ab51fd66e93062d3a625da6206a8	-	template only	reuse in release.yml quality and weekly maintenance
+scripts/release-metadata.mjs	42f96218c8954470ec048f77f7eb66ad1e80b2ef	-	template only	version-and-commit.mjs plus lock guard and release job
+scripts/release-naming.mjs	50cbac339b5c6f2a60766b93c7ac217fd2528bd4	-	template only	registry.mjs and release scripts
+scripts/release-publication.mjs	cdbfb2efd8818b7b315ec892ed682c80070ddd39	-	template only	registry.mjs and release scripts
+scripts/required-jobs.mjs	6c37ddeab3da769fb7ef3de22e9805aaf8238b99	-	template only	release.yml and experiments/ci/workflows.mjs
+scripts/rerun-unacquired.mjs	6a96a3413efd7a8a32178a19186bd95f4ee700cb	-	template only	same as template
+scripts/retry-install.sh	0ba40ade618b9f53bc4663bd1a5aba1db22065ea	-	template only	npm ci on Node 24 with locked project tools and normal npm fetch retries
+scripts/run-command.mjs	4fac0033e700f78f5f9888f5d371bae936687363	-	template only	Node child_process and opt-in CI diagnostics
+scripts/run-with-budget-warning.sh	97c351b000ef3abf2b60b5c5f50b41c96346bb46	-	template only	Node child_process and opt-in CI diagnostics
+scripts/sanitize-npm-userconfig.mjs	b344a25c1c543176af72fd0b75c227ec1cc512f8	-	template only	npm ci on Node 24 with locked project tools and normal npm fetch retries
+scripts/security-scope.mjs	6c6d99baeb0857f78e02f087cd5dee4d8a7b33d8	-	template only	ESLint and Prettier on the complete single package and staged paths
+scripts/setup-npm.mjs	46f97157492690437d7985d6f4b6faac53ca9910	3e8c8ff2258dc6998a2edd9005f9d5653b12ad46	different	project implementation
+scripts/setup-preview-gh.sh	a7ca5d08f1e54a76f81f03f8e67422ceaf87f776	-	template only	template demo, desktop, Pages, container or preview only
+scripts/simulate-fresh-merge.sh	c6c9220100f993a69fe6e19e27d9ab344cb04283	-	template only	project implementation
+scripts/smoke-test-package.mjs	653fef06bd5428648fc1b761ca2a274dd51fafee	-	template only	scripts/check-package.mjs and package files list
+scripts/update-preview-images.mjs	fceb4bad5ca6d0c7cfcb791604539789a1716303	-	template only	template demo, desktop, Pages, container or preview only
+scripts/use-module.mjs	096b9472c8fb063a6c5811acdc0d3382082d2250	-	template only	npm ci on Node 24 with locked project tools and normal npm fetch retries
+scripts/validate-changeset.mjs	68f89dd56f5ca3c1968db50662b4b746711befec	320cf660fe4f1794a31dc5b1ca31ccc185fc0e8f	different	scripts/validate-changeset.mjs + simulate-fresh-merge.sh
+scripts/version-and-commit.mjs	fc97a85cc619f8e7361de53afb040ae77241472f	2e3ad543bc1f5737f5e610e428ff2b7e7310d8c6	different	version-and-commit.mjs plus lock guard and release job
+scripts/version-lock.mjs	7d0eac3a875960e1e5722a5f4c2fa7ed8520169f	-	template only	same as template
+scripts/wait-for-npm.mjs	93dd99612b4d4f44bd88fa87917d9ec3ec792130	-	template only	registry.mjs and release scripts
+src/deno-legacy.js	-	24f32316eef62e98cccd1b7491934c3c7fcd7e57	project only	project content
+src/index.d.ts	658cd82a79657e0ec6727a883d8953d87f3fbe6f	f873c2b74556dc60729f4a7a12fc4eb89caccba5	different	project content
+src/index.js	22705fde8c7f091053953d6015a8fc4503f5aecf	766c43ce545450bebae377b11bd5fef034b9adfb	different	project content
+src/runner.js	-	504e1846db4481e4adf942a754e1e0db66b9ad47	project only	project content
+tests/action-versions.test.js	edaee866d60007116f92cdcfe258d95006d3aca3	-	template only	template content
+tests/archive-and-discovery.test.js	0fbce762aba0d2fbb3079e4332ad34ff8bebfac6	-	template only	template content
+tests/artifact-files.test.js	e40dd0bf433ebe2bd4da5bbec14fba852f63c830	-	template only	template content
+tests/artifact-transport.test.js	e0a304921ae258064635c334df9fd82e034b24a4	-	template only	template content
+tests/assertions.test.js	-	b1d951814468bfd118a9c4fbbfac8538b3412156	project only	project content
+tests/bootstrap-dependencies.test.js	a4705168ffff39455f368c9c74272e4219dc6cb4	-	template only	template content
+tests/bot-commit-attribution.test.js	12ea1efe140dd47699b599ec321f08fee3419947	-	template only	template content
+tests/bounded-run.test.js	2c1bfe6b1e8583a2cbccc575124a6091b83b0db3	-	template only	template content
+tests/changeset-config.test.js	0e5b315592b3077258c4b2adb1d6fea4fa7bdb67	-	template only	template content
+tests/check-changesets.test.js	7107ea6e74fe896a7a8bf1670229611e1c612929	-	template only	template content
+tests/check-file-line-limits.test.js	fc8f1d114ca12351bf408d71a9e37c429899b669	-	template only	template content
+tests/check-pages.test.js	d562b7e9fde31cd312e645525af79bd82967f7a3	-	template only	template content
+tests/check-release-needed.test.js	2e947589359f53d3708bb76bb2e2a2a8c9df0a29	-	template only	template content
+tests/check-staged-formatting.test.js	f61a1c12844365e0daddb1e19c5b8fe3c24deaa2	-	template only	template content
+tests/check-web-archive.test.js	938c856b6b49aceabb380371d3e321519fb786ac	-	template only	template content
+tests/checkout-credentials.test.js	ddf955c8ba0da9325b4419319065bb24d344b538	-	template only	template content
+tests/ci-audit-regressions.test.js	1a15d9422a365b2c8a6da366aa298a192d4e5db6	-	template only	template content
+tests/ci-issue-299.test.js	8c76c6071e364808ae433e8e715df8b98cdc49bb	-	template only	template content
+tests/ci-timeouts.test.js	a7a974c2d7726c6a5563483f5521eab2fb77640a	-	template only	template content
+tests/ci-workflow-policy.test.js	d1b7fd9bbd3ad7b16bf325e73df9e24d5f0fb324	-	template only	template content
+tests/cli.test.js	-	22a1689d9705b79fbb62ed4e5d7d675f376e81dc	project only	project content
+tests/codeql-results.test.js	c4090ee5f6e59a60c921bde2d2098f97937454dc	-	template only	template content
+tests/commit-message.test.js	23c703e758d43d2a30a3f89de660b9ffdbcaf7b3	-	template only	template content
+tests/compressed-secrets.test.js	6ba87b6c09ec168901337faf5eb5e85fa5d66c41	-	template only	template content
+tests/container-jobs.test.js	829660ec0fe40159f4c40338002d7c6a8c012823	-	template only	template content
+tests/create-github-release.test.js	abb9db19b26d0298b0043f8a50271538574b4cc1	-	template only	template content
+tests/debug-print.test.js	ec11dc8b0d85b6775788fb91b5a9f0d261e50512	-	template only	template content
+tests/deno-legacy.test.js	-	a6a794272387b9d4681428062e95fd7131222c0d	project only	project content
+tests/dependency-graph.test.js	1ff84c269815a428ebef7360eab9f8d741d5f652	-	template only	template content
+tests/deploy-pages.test.js	f99cb3f82c470f0110e12d2be3d3a0098119aebf	-	template only	template content
+tests/deprecated-packages.test.js	bc6dabfff6beddfdde74398815b26ca9f2880d68	-	template only	template content
+tests/describe-modifiers.test.js	-	0a6764368b1b4c4514400c14568fc6266e8463d3	project only	project content
+tests/detect-code-changes.test.js	756de851fb3187c1b6b897a9062c4d6ec5011002	-	template only	template content
+tests/docker-build.test.js	e9c49083365bdd743e66b5c4df2505db2fc51982	-	template only	template content
+tests/docker-publish.test.js	a3583cbd4ff84c43c5209b96ad8ef88f18be3513	-	template only	template content
+tests/fixtures/lychee-report.md	bf60228e38784b84aed1f4a56b0ed8a91917b8f4	-	template only	template content
+tests/fixtures/npm-audit-moderate.json	f0fb32c8675538dc9605b0da390365174526504d	-	template only	template content
+tests/fixtures/pages-stub/gh	3fdc52198b6df6e97abd179ba0674770003a2767	-	template only	template content
+tests/fixtures/playwright-index.json	9c5be541020fec05ce2b120f00712a5d55dfb32f	-	template only	template content
+tests/fixtures/preflight-stub/curl	7836e36dcf09c240ab045814e53f5a7b8b2e3525	-	template only	template content
+tests/fixtures/wayback-fetch.mjs	f6e4734e78837fe24bb782214c184e31fab5d225	-	template only	template content
+tests/github-actions-log.test.js	001a66140a38c38d1da03a9031ed99b9b58c685a	-	template only	template content
+tests/helpers/bounded-run.js	bfc3c27e9c679d7a199959175c9cd92e50a24ba5	-	template only	template content
+tests/helpers/ci-workflow-budgets.js	911bca30331327dddc9326cccddb35f995382540	-	template only	template content
+tests/helpers/conditional-registration.js	f459774dae53bcb9a4f7fd4df38a2cd7908863be	-	template only	template content
+tests/helpers/env.js	2297df98e46b0ffb5e6c04998a9cbd2b4021ea7c	-	template only	template content
+tests/helpers/network.js	fc551d0b0b8d14dc022450771c3777479914709a	-	template only	template content
+tests/helpers/skip.js	1eb32366923e370c64f454edcad449224d2c154f	-	template only	template content
+tests/hook-aliases.test.js	-	eb084b05ce626d0c9f33c2fb6686fe5aa0704c1c	project only	project content
+tests/index.test.js	15fbcb6e7506b227036495a1b0cb4cf44d142bb4	10c5b1024da2d288890f45adb6e206db4dbe28db	different	project content
+tests/install-git-hooks.test.js	0d0c56386fec70ce4d6da46915fe5e293dcfec11	-	template only	template content
+tests/issue-228-regressions.test.js	5dbb29dcbd89b7c249c865fc63b7d005bc0a91c2	-	template only	template content
+tests/issue-262-regressions.test.js	8fc6a195252c10ce2c0b2ce6d24fd36d88bc50af	-	template only	template content
+tests/issue-287-policy.test.js	7b13c0e05d6e9a553df69baa79968eea6a62b101	-	template only	template content
+tests/issue-424.test.js	df510591e751703a2299b26cd1f9deab07ea3152	-	template only	template content
+tests/it-modifiers.test.js	-	02994bcc7a145a21eb9c9dfc7cdca4017d9b5efe	project only	project content
+tests/javascript-first-adoption.test.js	5d051c878f8450838b81e5da5099ace857ae63d5	-	template only	template content
+tests/javascript-first-gate.test.js	a480c21d581fcad57918d5580ff0098d899237e0	-	template only	template content
+tests/land-via-pull-request.test.js	104c9f1953aa3a2d9a7eb6a8d8bdba1773152615	-	template only	template content
+tests/links-workflow.test.js	d8391780b066fca9abcd56fb1c66d0d421292ba7	-	template only	template content
+tests/lint-changed-files.test.js	abaf46396669ad4c0de3de739169e0744c20edd2	-	template only	template content
+tests/lychee-install.test.js	82edeada9c4b7821d414b5089baa91d96c3d6feb	-	template only	template content
+tests/lychee-step.test.js	719ad2f2943b837ed3e214dbbe0a2cf9904bbdc8	-	template only	template content
+tests/merge-changesets.test.js	3272b4b07416af9069993c317144ed0d5e48bc2d	-	template only	template content
+tests/modifiers.test.js	-	d4bf9756eecbaff3e4f48cefdece644184616341	project only	project content
+tests/network-skip-reason.test.js	a4bfa3123b5a77c58f70c1435fb71e4a3c3f30f3	-	template only	template content
+tests/new-api.test.js	-	ec5515a44af09afcb66f6ae2699fe0441c021018	project only	project content
+tests/no-changelog-comments.test.js	34705e60c594253d8168b0bda9553c764bc510c7	-	template only	template content
+tests/npm-audit-report.test.js	a002165c7f49b8d9e764438e6e5a875eee0549bd	-	template only	template content
+tests/npm-registry.test.js	7df7b7847960f679d170a1022e2afda0f46e6470	-	template only	template content
+tests/options.test.js	-	8b56f214924292de619b2bedf40cfbf219d65ff6	project only	project content
+tests/package-info.test.js	201a5e2815007e529e43517d656b3465c2e17f1b	-	template only	template content
+tests/package-manager.test.js	e3c6fd06398560307eee7bb1135fd5099c80649c	-	template only	template content
+tests/package-metadata.test.js	fc69fac6010fb2ff81655924a8851a0f71d43b8a	-	template only	template content
+tests/pipeline-recovery.test.js	5283fdd89ff6f436cb7bac5687b368f94c484b18	-	template only	template content
+tests/pipeline-requirements.test.js	1cfb15390443c8ee38858a551d6cc58acae73e8b	-	template only	template content
+tests/pipeline-status.test.js	ce844c48ea3446b58b16a05729629a6f9704a9c4	-	template only	template content
+tests/pr-guards.test.js	0054a8d5ba8eca47ae4ad12c487d97624720929d	-	template only	template content
+tests/preview-tools.test.js	37ddcf55b30fbd0ceb726bd35499707a055e6551	-	template only	template content
+tests/publish-failure-classifier.test.js	055b5cdb7ef59185444f27f04162fd5bcbed237a	-	template only	template content
+tests/publish-retry.test.js	647cb986bfa8fce1f65002cbba5c4ceec8a1db8c	-	template only	template content
+tests/push-failure-classifier.test.js	360890e8c4c6d138ee15fd02c021ebebdf013289	-	template only	template content
+tests/push-main-with-rebase-retry.test.js	f445983703245f74cb4cb7043e5e83394a4e6166	-	template only	template content
+tests/recheck-broken-links.test.js	b8762f2c4663908c6d8fa4ecb308c77b1b644069	-	template only	template content
+tests/release-api-integrity.test.js	1d1cc2653f123f51fb1493ade096d2b3974a372d	-	template only	template content
+tests/release-badge.test.js	2782ffb7e9c89d5a54e9d0f003bba9e3ab35e9ea	-	template only	template content
+tests/release-integrity.test.js	c7a07979ac9d4404476874b2d9587bb19fbaa80b	-	template only	template content
+tests/release-metadata.test.js	4cf5b2f3dfa23e45ae66038f0945ad482265f5aa	-	template only	template content
+tests/release-naming.test.js	4a7c63f42652f4061ed068a92fc7030862563b69	-	template only	template content
+tests/release-notes-description.test.js	915939989e62c2208c63aec263ee5bb458aa9d37	-	template only	template content
+tests/release-notes-integration.test.js	b506b5fcd9e97e37c95a0be61c44dfdf0cde41f1	-	template only	template content
+tests/release-preflight.test.js	f7ebf47eccbec4bba8a439f897c70e0017f72ea7	-	template only	template content
+tests/release-publication.test.js	49526665518738d8c0a7d835d704d53b3c1dbc11	-	template only	template content
+tests/release-push-recovery.test.js	24990d96c7830e390b53a9da73c55c2958225135	-	template only	template content
+tests/required-docs.test.js	24b14816a239d86b822e05450c6b9b583a1dda07	-	template only	template content
+tests/rerun-unacquired.test.js	4dc3502e1862e21516d3fdae59887b15c956597f	-	template only	template content
+tests/run-with-budget-warning.test.js	604ee38ced1cddeb9ebb6a0fc79e365a5fa635ed	-	template only	template content
+tests/runtime-features-bun.test.js	-	f03ae0e97e6485da27a46ee28af5cf00b91b6144	project only	project content
+tests/runtime-features-deno.test.js	-	3fb8c106343bd2fb59749d3825f5be8a8caa9e7a	project only	project content
+tests/runtime-features-node.test.js	-	5d21d031e162b3709645db1a9b69ffdb415fc064	project only	project content
+tests/sanitize-npm-userconfig.test.js	5edb4c500f94e7702fb9e846317e26fa0aa08357	-	template only	template content
+tests/scripts-use-module-adoption.test.js	93cbb20141098531e0a78a3d9995fba660d530e4	-	template only	template content
+tests/security-workflow.test.js	1cd86af4dc0ebcea1c2a1a6a26b470127a587567	-	template only	template content
+tests/setup-buildx-resilient.test.js	077c5490acb416cce7a5dc1d61554181c4bdaed1	-	template only	template content
+tests/setup-npm.test.js	2c61cd351e3cf288e92e5b975cb296801e96b2d1	-	template only	template content
+tests/simulate-fresh-merge.test.js	e44b3c2ed9efc2ac21561d9b2e9abb18f3b48ce4	-	template only	template content
+tests/skip-isolation.test.js	-	4c797c4f7ff9d7aac31a9a949fae119be560bac2	project only	project content
+tests/smoke-test-package.test.js	be6dfe2655abbada8242c5dfbc9be5fb98db622b	-	template only	template content
+tests/status-gate-coverage.test.js	26af430cb34466a927fd063c82498b0136f58ead	-	template only	template content
+tests/tag-prefix.test.js	b790b3c6b28eebb760c57a4c89b9fc4cd20ddcc0	-	template only	template content
+tests/temp-cleanup.test.js	bbecb9592e66aebdd2ae0177712d0655c2e12d0c	-	template only	template content
+tests/transient-links.test.js	a97e1568e935d7f64aef307a3c6df5a5a4c352b0	-	template only	template content
+tests/universal-app.test.js	946bc8b8988791b5a8dc3d0cb19833e178502bdd	-	template only	template content
+tests/use-module-integration.test.js	20742a2a5914a25385c35ea118da7e9506c9bd03	-	template only	template content
+tests/use-module.test.js	35d18503ad764fa208ec792c532f27c8862c78cb	-	template only	template content
+tests/version-and-commit.test.js	a4661600019e472f168d4076c44c703c7880503a	-	template only	template content
+tests/version-lock-integrity.test.js	0249b511995859dcc3642d35469ba77bdcbd4309	-	template only	template content
+tests/version-lock-validation.test.js	339857df5794b5725ca915849e1b0e1f38d71dcd	-	template only	template content
+tests/version-recovery.test.js	165111fdec0ce179dceda1f002d6b6e9780e09c9	-	template only	template content
+tests/visible-skips.test.js	bb23806e6a854a5bdf3491f51c295f67b9a7b3ee	-	template only	template content
+tests/wait-for-npm.test.js	2a2fe94f09400157f94c61d83d68dd1e5f0a3fea	-	template only	template content
+tests/wayback-cli.test.js	356e037f2a460a37f57febc0979e16f9e7fc3bb4	-	template only	template content
+tests/wayback-retry.test.js	95bddcb4f6b7999813d3dcf02c745c965a9cd88e	-	template only	template content
+tests/workflow-permissions.test.js	3c07c5db8decec4f301b5e8588b208de8eba38c1	-	template only	template content
+tests/workflow-reliability.test.js	7977c5f130e997585229e5b0ee3a045ae4440ab7	-	template only	template content
+tests/workflows-lint.test.js	20c79c7a1a42833ad5763d227d375ab9cbc59d5e	-	template only	template content
