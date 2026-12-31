@@ -1,0 +1,48 @@
+name: Workflows
+on:
+  pull_request:
+    types: [synchronize, ready_for_review]
+    paths: ['.github/**', '.husky/**', '**.sh']
+  push:
+    branches: [main]
+    paths: ['.github/**', '.husky/**', '**.sh']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  GIT_CONFIG_COUNT: '1'
+  GIT_CONFIG_KEY_0: init.defaultBranch
+  GIT_CONFIG_VALUE_0: main
+
+jobs:
+  audit:
+    name: Actionlint, ShellCheck and zizmor
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    concurrency:
+      group: workflows-${{ github.event.action == 'synchronize' && github.ref || github.run_id }}
+      cancel-in-progress: ${{ github.event.action == 'synchronize' }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: docker://rhysd/actionlint@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667 # v1.7.12
+        with:
+          args: -color
+      - name: Inspect scripts and hooks
+        run: |
+          git ls-files -z '*.sh' | xargs -0 shellcheck
+          shellcheck -s sh .husky/pre-commit .husky/pre-push .husky/prepare-commit-msg
+      - uses: zizmorcore/zizmor-action@45d7276c9ca790aabd705e31ca99c6185c3e76dd # v0.8.1
+        with:
+          advanced-security: false
+          annotations: true
+          config: .github/zizmor.yml
+          inputs: .
+          token: ${{ github.token }}
+          persona: regular
+          online-audits: true
+          min-confidence: low
+          version: 1.30.1

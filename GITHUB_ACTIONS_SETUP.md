@@ -164,7 +164,7 @@ This indicates that organization-level policies are restricting repository setti
 
 - Check the workflow logs in the Actions tab
 - Verify the `peter-evans/create-pull-request` step completed successfully
-- Ensure you have the latest version of the action (v7)
+- Ensure you have the latest version of the action (v8)
 
 ## Related Documentation
 
@@ -176,6 +176,6 @@ This indicates that organization-level policies are restricting repository setti
 
 If you continue to experience issues after following this guide, please:
 
-1. Check the [issue tracker](../../issues)
-2. Review the [workflow logs](../../actions)
+1. Check the [issue tracker](https://github.com/link-foundation/test-anywhere/issues)
+2. Review the [workflow logs](https://github.com/link-foundation/test-anywhere/actions)
 3. Create a new issue with detailed error messages

@@ -12,6 +12,7 @@ on:
     workflows:
       - Checks and release
       - Workflows
+      - Dependency and documentation maintenance
     types: [completed]
 
 permissions:

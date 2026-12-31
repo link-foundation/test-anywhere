@@ -1,99 +1,95 @@
 #!/usr/bin/env node
+import { execFileSync } from 'node:child_process';
+import { readFileSync, readdirSync, appendFileSync } from 'node:fs';
+import { parse } from 'yaml';
+import { captureVersionTree } from './version-lock.mjs';
 
-/**
- * Validate changeset for CI - ensures exactly one valid changeset exists
- */
-
-import { readdirSync, readFileSync } from 'fs';
-import { join } from 'path';
-
-try {
-  // Count changeset files (excluding README.md and config.json)
-  const changesetDir = '.changeset';
-  const changesetFiles = readdirSync(changesetDir).filter(
-    (file) => file.endsWith('.md') && file !== 'README.md'
+const git = (...args) => execFileSync('git', args, { encoding: 'utf8' });
+const pending = readdirSync('.changeset')
+  .filter((name) => name.endsWith('.md') && name !== 'README.md')
+  .map((name) => `.changeset/${name}`);
+const { manifest } = captureVersionTree('.');
+const base = process.env.BASE_REF;
+const isPR = process.env.GITHUB_EVENT_NAME === 'pull_request';
+if (isPR && !base) {
+  throw new Error('Missing PR comparison base');
+}
+let code = true;
+let added = pending;
+if (base) {
+  const sha = git(
+    'rev-parse',
+    '--verify',
+    '--end-of-options',
+    `refs/remotes/origin/${base}^{commit}`
+  ).trim();
+  const before = JSON.parse(git('show', `${sha}:package.json`));
+  if (manifest.version !== before.version) {
+    throw new Error('Use a changeset instead of editing package versions');
+  }
+  const files = git('diff', '--no-renames', '--name-only', '-z', sha, 'HEAD')
+    .split('\0')
+    .filter(Boolean);
+  if (process.env.CI_SCRIPTS_DEBUG === '1') {
+    console.log(JSON.stringify({ sha, files }));
+  }
+  code = files.some(
+    (file) =>
+      !file.startsWith('dev/log/') &&
+      (!file.endsWith('.md') || file.startsWith('.changeset/'))
   );
-
-  const changesetCount = changesetFiles.length;
-  console.log(`Found ${changesetCount} changeset file(s)`);
-
-  // Ensure exactly one changeset file exists
-  if (changesetCount === 0) {
-    console.error(
-      "::error::No changeset found. Please add a changeset by running 'npm run changeset' and commit the result."
-    );
-    process.exit(1);
-  } else if (changesetCount > 1) {
-    console.error(
-      `::error::Multiple changesets found (${changesetCount}). Each PR should have exactly ONE changeset.`
-    );
-    console.error('::error::Found changeset files:');
-    changesetFiles.forEach((file) => console.error(`  ${file}`));
-    process.exit(1);
+  const changed = files.filter((file) =>
+    /^\.changeset\/(?!README\.md$)[^/]+\.md$/.test(file)
+  );
+  const additions = git(
+    'diff',
+    '--no-renames',
+    '--diff-filter=A',
+    '--name-only',
+    '-z',
+    sha,
+    'HEAD'
+  ).split('\0');
+  added = changed.filter((file) => additions.includes(file));
+  if (changed.length !== added.length) {
+    throw new Error('Preserve pending changesets from the base branch');
   }
-
-  // Get the changeset file
-  const changesetFile = join(changesetDir, changesetFiles[0]);
-  console.log(`Validating changeset: ${changesetFile}`);
-
-  // Read the changeset file
-  const content = readFileSync(changesetFile, 'utf-8');
-
-  // Check if changeset has a valid type (major, minor, or patch)
-  const versionTypeRegex = /^['"]test-anywhere['"]:\s+(major|minor|patch)/m;
-  if (!versionTypeRegex.test(content)) {
-    console.error(
-      '::error::Changeset must specify a version type: major, minor, or patch'
-    );
-    console.error(`::error::Expected format in ${changesetFile}:`);
-    console.error('::error::---');
-    console.error("::error::'test-anywhere': patch");
-    console.error('::error::---');
-    console.error('::error::');
-    console.error('::error::Your description here');
-    console.error('\nFile content:');
-    console.error(content);
-    process.exit(1);
+  if (!files.length) {
+    throw new Error('PR comparison returned no changes');
   }
-
-  // Extract description (everything after the closing ---) and check it's not empty
-  const parts = content.split('---');
-  if (parts.length < 3) {
-    console.error(
-      '::error::Changeset must include a description of the changes'
+}
+if (
+  code &&
+  (base || (!process.env.GITHUB_EVENT_NAME && !added.length)) &&
+  added.length !== 1 &&
+  process.env.PR_AUTHOR !== 'dependabot[bot]'
+) {
+  throw new Error(
+    `Expected one new changeset, found ${added.length}. Run npm run changeset.`
+  );
+}
+for (const file of pending) {
+  const match = readFileSync(file, 'utf8')
+    .replaceAll('\r\n', '\n')
+    .match(/^---\n([\s\S]*?)\n---\n([\s\S]+)$/);
+  const metadata = match && parse(match[1]);
+  if (
+    !metadata ||
+    Object.keys(metadata).length !== 1 ||
+    !['major', 'minor', 'patch'].includes(metadata[manifest.name]) ||
+    !match[2].trim()
+  ) {
+    throw new Error(
+      `Invalid changeset ${JSON.stringify(file)}. Specify one package, bump and description.`
     );
-    console.error(
-      "::error::The description should appear after the closing '---' in the changeset file"
-    );
-    console.error(`::error::Current content of ${changesetFile}:`);
-    console.error(content);
-    process.exit(1);
   }
-
-  const description = parts.slice(2).join('---').trim();
-  if (!description) {
-    console.error(
-      '::error::Changeset must include a description of the changes'
-    );
-    console.error(
-      "::error::The description should appear after the closing '---' in the changeset file"
-    );
-    console.error(`::error::Current content of ${changesetFile}:`);
-    console.error(content);
-    process.exit(1);
-  }
-
-  // Extract version type
-  const versionTypeMatch = content.match(versionTypeRegex);
-  const versionType = versionTypeMatch ? versionTypeMatch[1] : 'unknown';
-
-  console.log('✅ Changeset validation passed');
-  console.log(`   Type: ${versionType}`);
-  console.log(`   Description: ${description}`);
-} catch (error) {
-  console.error('Error during changeset validation:', error.message);
-  if (process.env.DEBUG) {
-    console.error('Stack trace:', error.stack);
-  }
-  process.exit(1);
+}
+console.log(
+  `Validated ${pending.length} pending changesets. ${code ? 'Running code checks.' : 'Documentation only.'}`
+);
+if (process.env.GITHUB_OUTPUT) {
+  appendFileSync(
+    process.env.GITHUB_OUTPUT,
+    `code=${code}\npending=${pending.length > 0}\n`
+  );
 }

@@ -35,6 +35,7 @@ export default [
 
       // Code quality rules
       'no-unused-vars': 'error',
+      'max-lines': ['error', 1000],
       'no-console': 'off', // Allow console in this project
       'no-debugger': 'error',
 
