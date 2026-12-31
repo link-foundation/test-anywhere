@@ -75,7 +75,12 @@ try {
     }
   }
   if (existing) {
-    if (existing.target_commitish !== target) {
+    if (
+      existing.draft ||
+      execFileSync('git', ['rev-parse', `refs/tags/${tag}^{commit}`], {
+        encoding: 'utf8',
+      }).trim() !== target
+    ) {
       throw new Error('Existing release targets another commit');
     }
     console.log(`Release ${tag} already exists`);

@@ -36,7 +36,10 @@ if (base) {
   code = files.some(
     (file) =>
       !file.startsWith('dev/log/') &&
-      (!file.endsWith('.md') || file.startsWith('.changeset/'))
+      !file.endsWith('.md') &&
+      !file.startsWith('experiments/') &&
+      !file.startsWith('data/') &&
+      !file.endsWith('.gitkeep')
   );
   const changed = files.filter((file) =>
     /^\.changeset\/(?!README\.md$)[^/]+\.md$/.test(file)
@@ -59,10 +62,12 @@ if (base) {
   }
 }
 if (
-  code &&
-  (base || (!process.env.GITHUB_EVENT_NAME && !added.length)) &&
-  added.length !== 1 &&
-  process.env.PR_AUTHOR !== 'dependabot[bot]'
+  (base &&
+    (added.length > 1 ||
+      (code &&
+        !added.length &&
+        process.env.PR_AUTHOR !== 'dependabot[bot]'))) ||
+  (!base && !process.env.GITHUB_EVENT_NAME && !added.length)
 ) {
   throw new Error(
     `Expected one new changeset, found ${added.length}. Run npm run changeset.`

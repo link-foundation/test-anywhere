@@ -13,7 +13,8 @@ if (full) {
 }
 if (
   mode === 'instant' ||
-  (event === 'push' && jobs.quality.outputs.pending === 'true')
+  (event === 'push' &&
+    (jobs.quality.outputs.pending === 'true' || jobs.quality.outputs.recover))
 ) {
   required.push('release');
 }

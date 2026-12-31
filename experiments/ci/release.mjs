@@ -98,18 +98,36 @@ test(
       git('checkout', '--detach', bumped);
     }
     const description = 'Keep "quotes", apostrophes and $(text)';
-    release(
-      '--mode',
-      'instant',
-      '--bump-type',
-      'patch',
-      '--description',
-      description
-    );
+    Object.assign(env, {
+      MODE: 'instant',
+      BUMP_TYPE: 'patch',
+      DESCRIPTION: description,
+    });
+    release();
     assert.ok(
       readFileSync(join(cwd, 'CHANGELOG.md'), 'utf8').includes(description)
     );
-    captureVersionTree(cwd);
+    const current = captureVersionTree(cwd).manifest;
+    const sha = git('rev-parse', 'HEAD');
+    env.GITHUB_REPOSITORY = 'example/repo';
+    writeFileSync(
+      join(cwd, 'mock.mjs'),
+      `globalThis.fetch=async url=>url.includes('npmjs.org') ? Response.json({name:'${current.name}',version:'${current.version}',dist:{integrity:'mock'},gitHead:'${sha}'}) : new Response('',{status:Number(process.env.STATUS)});`
+    );
+    const recover = () =>
+      run(
+        process.execPath,
+        '--import',
+        './mock.mjs',
+        'scripts/check-release-needed.mjs'
+      );
+    env.STATUS = '403';
+    assert.throws(recover, /403/);
+    env.STATUS = '404';
+    recover();
+    assert.ok(
+      readFileSync(env.GITHUB_OUTPUT, 'utf8').includes(`recover=${sha}`)
+    );
   }
 );
 
@@ -144,5 +162,87 @@ test(
       assert.equal(result.stdout.includes('invoked'), status === '404');
       assert.doesNotMatch(result.stdout, /Verified /);
     }
+  }
+);
+
+test('the registry can lag or stage a version without a duplicate publish', async () => {
+  const { ensurePublished } = await import('../../scripts/registry.mjs');
+  for (const stderr of [
+    '',
+    'npm error E409 Cannot publish over previously staged version',
+    'npm error E503',
+  ]) {
+    let writes = 0;
+    let reads = 0;
+    const result = await ensurePublished({
+      read: async () => (++reads > 95 ? { version: '1.0.0' } : null),
+      publish: () => ({ status: ++writes === 1 && stderr ? 1 : 0, stderr }),
+      delay: async () => {},
+    });
+    assert.equal(result.pkg.version, '1.0.0');
+    assert.equal(writes, stderr.endsWith('E503') ? 2 : 1);
+  }
+  await assert.rejects(
+    () =>
+      ensurePublished({
+        read: async () => null,
+        publish: () => ({ status: 0 }),
+        delay: async () => {},
+      }),
+    /20 minutes/
+  );
+});
+
+test(
+  'compare new changesets with the actual base and preserve pending releases',
+  { timeout: 15000 },
+  (t) => {
+    const cwd = sandbox(t);
+    const run = (...args) =>
+      execFileSync('git', args, {
+        cwd,
+        stdio: 'pipe',
+        env: { ...process.env, HUSKY: '0' },
+      });
+    run('init', '-b', 'main');
+    run('config', 'user.name', 'test');
+    run('config', 'user.email', 'test@example.org');
+    const note = `---\n'${
+      captureVersionTree(cwd).manifest.name
+    }': patch\n---\n\nA test change.\n`;
+    const change = (path, contents) => {
+      writeFileSync(join(cwd, path), contents);
+      run('add', path);
+      run('commit', '-m', path);
+    };
+    change('.changeset/pending.md', note);
+    run('add', 'package.json', 'package-lock.json');
+    run('commit', '-m', 'manifest');
+    run('update-ref', 'refs/remotes/origin/main', 'HEAD');
+    const check = () =>
+      execFileSync(process.execPath, ['scripts/validate-changeset.mjs'], {
+        cwd,
+        encoding: 'utf8',
+        stdio: 'pipe',
+        env: {
+          ...process.env,
+          BASE_REF: 'main',
+          GITHUB_EVENT_NAME: 'pull_request',
+          PR_AUTHOR: 'author',
+          GITHUB_OUTPUT: join(cwd, 'output'),
+        },
+      });
+    change('README.md', 'Documents');
+    assert.match(check(), /Documentation only/);
+    change('code.js', 'export const x=1;');
+    assert.throws(check, /Expected one new changeset, found 0/);
+    change('.changeset/new.md', note.replace('patch', 'typo'));
+    assert.throws(check, /Invalid changeset/);
+    change('.changeset/new.md', note);
+    assert.match(check(), /Running code checks/);
+    change('.changeset/second.md', note);
+    assert.throws(check, /found 2/);
+    change('.changeset/pending.md', `${note}edit`);
+    assert.throws(check, /Preserve pending/);
   }
 );

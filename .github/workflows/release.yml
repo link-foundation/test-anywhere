@@ -45,6 +45,7 @@ jobs:
     outputs:
       code: ${{ steps.plan.outputs.code }}
       pending: ${{ steps.plan.outputs.pending }}
+      recover: ${{ steps.publication.outputs.recover }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -70,6 +71,12 @@ jobs:
         env:
           PR_AUTHOR: ${{ github.event.pull_request.user.login }}
         run: node scripts/validate-changeset.mjs
+      - name: Check both publication targets
+        id: publication
+        if: github.event_name == 'push' && steps.plan.outputs.pending == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/check-release-needed.mjs
       - run: npm run format:check
       - run: npm run lint
       - run: npm run test:ci
@@ -282,10 +289,11 @@ jobs:
     needs: [quality, test, legacy-deno, coverage, codeql]
     if: >-
       github.ref == 'refs/heads/main' &&
-      ((github.event_name == 'push' && needs.quality.outputs.pending == 'true') ||
+      ((github.event_name == 'push' && (needs.quality.outputs.pending == 'true' || needs.quality.outputs.recover != '')) ||
        (github.event_name == 'workflow_dispatch' && inputs.release_mode == 'instant'))
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    # Allow a 20-minute read-only registry propagation window.
+    timeout-minutes: 30
     concurrency:
       group: npm-release-main
       cancel-in-progress: false
@@ -309,7 +317,15 @@ jobs:
             exit 1
           fi
       - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Restore the verified version without another bump
+        if: needs.quality.outputs.recover != ''
+        env:
+          RECOVER: ${{ needs.quality.outputs.recover }}
+        run: |
+          git diff --quiet "$RECOVER" HEAD -- bin src package.json package-lock.json scripts .github
+          git checkout --detach "$RECOVER"
       - name: Version the checked commit
+        if: needs.quality.outputs.recover == ''
         env:
           MODE: ${{ inputs.release_mode == 'instant' && 'instant' || 'changeset' }}
           BUMP_TYPE: ${{ inputs.bump_type }}
@@ -317,7 +333,9 @@ jobs:
         run: node scripts/version-and-commit.mjs
       - run: node scripts/check-package.mjs
       - id: publish
-        run: node scripts/publish-to-npm.mjs --should-pull
+        env:
+          SHOULD_PULL: ${{ needs.quality.outputs.recover == '' }}
+        run: node scripts/publish-to-npm.mjs
       - name: Create and format the verified release
         env:
           GH_TOKEN: ${{ github.token }}
@@ -334,6 +352,9 @@ jobs:
     if: github.event_name == 'workflow_dispatch' && inputs.release_mode == 'changeset-pr' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
+    concurrency:
+      group: npm-release-main
+      cancel-in-progress: false
     permissions:
       contents: write
       pull-requests: write

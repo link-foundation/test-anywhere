@@ -11,7 +11,16 @@ try {
   const [pack] = JSON.parse(
     execFileSync(
       'npm',
-      ['pack', '--json', '--ignore-scripts', '--pack-destination', cwd],
+      [
+        'pack',
+        '--json',
+        '--ignore-scripts',
+        '--pack-destination',
+        cwd,
+        ...(process.argv.includes('--registry')
+          ? [`${manifest.name}@${manifest.version}`, '--prefer-online']
+          : []),
+      ],
       { encoding: 'utf8' }
     )
   );

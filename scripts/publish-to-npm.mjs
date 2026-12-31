@@ -1,10 +1,10 @@
 #!/usr/bin/env node
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { appendFileSync } from 'node:fs';
-import { setTimeout as sleep } from 'node:timers/promises';
+
 import { makeConfig } from 'lino-arguments';
 import { captureVersionTree } from './version-lock.mjs';
-import { retryRead, HttpError } from './github-api.mjs';
+import { ensurePublished, registryVersion } from './registry.mjs';
 
 const { shouldPull } = makeConfig({
   yargs: ({ yargs, getenv }) =>
@@ -27,37 +27,30 @@ if (shouldPull) {
 const {
   manifest: { name, version },
 } = captureVersionTree('.');
-function published() {
-  return retryRead(async () => {
-    const response = await fetch(
-      `https://registry.npmjs.org/${encodeURIComponent(name)}/${version}`,
-      { signal: AbortSignal.timeout(15000) }
+const { existing, pkg } = await ensurePublished({
+  read: () => registryVersion({ name, version }),
+  publish: () => {
+    const result = spawnSync(
+      'npm',
+      ['publish', '--access', 'public', '--provenance', '--ignore-scripts'],
+      { encoding: 'utf8', stdio: ['ignore', 'inherit', 'pipe'] }
     );
-    if (response.status === 404) {
-      return false;
+    if (result.stderr) {
+      process.stderr.write(result.stderr);
     }
-    if (!response.ok) {
-      throw new HttpError(response.status, response.statusText);
-    }
-    const pkg = await response.json();
-    if (pkg.name !== name || pkg.version !== version || !pkg.dist?.integrity) {
-      throw new Error('Unexpected npm registry metadata');
-    }
-    return true;
-  });
+    return result;
+  },
+});
+if (
+  pkg.gitHead &&
+  pkg.gitHead !==
+    execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim()
+) {
+  throw new Error('Published package targets another commit');
 }
-const existing = await published();
-if (!existing) {
-  execFileSync('npm', ['publish', '--access', 'public', '--provenance'], {
-    stdio: 'inherit',
-  });
-  for (let attempt = 1; !(await published()); attempt++) {
-    if (attempt >= 10) {
-      throw new Error(`Registry did not confirm ${name}@${version}`);
-    }
-    await sleep(5000);
-  }
-}
+execFileSync(process.execPath, ['scripts/check-package.mjs', '--registry'], {
+  stdio: 'inherit',
+});
 console.log(`Verified ${name}@${version} on the public registry`);
 if (process.env.GITHUB_OUTPUT) {
   appendFileSync(
