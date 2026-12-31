@@ -108,6 +108,50 @@ function deepEqual(a, b, seen = new WeakSet()) {
   );
 }
 
+function checkThrow(actual, expected, negated) {
+  if (typeof actual !== 'function') {
+    throw new Error('Expected value to be a function');
+  }
+
+  const isPattern = expected instanceof RegExp;
+  if (!isPattern && expected !== undefined && typeof expected !== 'string') {
+    throw new TypeError(
+      'toThrow() expects a RegExp or a custom message string'
+    );
+  }
+
+  let result;
+  try {
+    result = actual();
+  } catch (error) {
+    if (isPattern) {
+      const message = String(error?.message ?? error);
+      // Test from the start without changing lastIndex on global or sticky patterns.
+      if (new RegExp(expected).test(message) === negated) {
+        throw new Error(
+          `Expected thrown message ${negated ? 'not ' : ''}to match ${expected}, received ${JSON.stringify(message)}`
+        );
+      }
+    } else if (negated) {
+      throw new Error(expected || 'Expected function not to throw');
+    }
+    return;
+  }
+
+  if (result && typeof result.then === 'function') {
+    throw new Error(
+      'toThrow() does not support async functions. Use rejects or async/await instead.'
+    );
+  }
+  if (!negated) {
+    throw new Error(
+      isPattern
+        ? `Expected function to throw a message matching ${expected}, but it did not throw`
+        : expected || 'Expected function to throw'
+    );
+  }
+}
+
 /**
  * Jest/Bun-style expect() assertion API
  * Provides chainable matchers for assertions
@@ -190,32 +234,8 @@ export function expect(actual) {
         }
       },
 
-      toThrow(message) {
-        if (typeof actual !== 'function') {
-          throw new Error('Expected value to be a function');
-        }
-
-        let thrown = false;
-        try {
-          const result = actual();
-
-          // Check if result is a promise (async function)
-          if (result && typeof result.then === 'function') {
-            throw new Error(
-              'toThrow() does not support async functions. Use rejects or async/await instead.'
-            );
-          }
-        } catch (error) {
-          // If it's our "async not supported" error, re-throw it
-          if (error.message.includes('does not support async functions')) {
-            throw error;
-          }
-          thrown = true;
-        }
-
-        if (thrown) {
-          throw new Error(message || 'Expected function not to throw');
-        }
+      toThrow(expected) {
+        checkThrow(actual, expected, true);
       },
 
       toBeGreaterThan(expected, message) {
@@ -306,32 +326,8 @@ export function expect(actual) {
     },
 
     // Bun/Jest: expect(fn).toThrow()
-    toThrow(message) {
-      if (typeof actual !== 'function') {
-        throw new Error('Expected value to be a function');
-      }
-
-      let thrown = false;
-      try {
-        const result = actual();
-
-        // Check if result is a promise (async function)
-        if (result && typeof result.then === 'function') {
-          throw new Error(
-            'toThrow() does not support async functions. Use rejects or async/await instead.'
-          );
-        }
-      } catch (error) {
-        // If it's our "async not supported" error, re-throw it
-        if (error.message.includes('does not support async functions')) {
-          throw error;
-        }
-        thrown = true;
-      }
-
-      if (!thrown) {
-        throw new Error(message || 'Expected function to throw');
-      }
+    toThrow(expected) {
+      checkThrow(actual, expected, false);
     },
 
     // Bun/Jest: expect(x).toBeGreaterThan(y)

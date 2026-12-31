@@ -3,6 +3,7 @@
  * Tests expect() (Bun/Jest), assert (Node), and assertEquals (Deno) styles
  */
 
+import { throws } from 'node:assert/strict';
 import {
   describe,
   it,
@@ -136,6 +137,61 @@ describe('Bun/Jest-style expect() API', () => {
         // Does not throw
       }).toThrow();
     });
+  });
+
+  it('toThrow matches the error message and reports a mismatch', () => {
+    const fail = () => {
+      throw new Error('bad branch layout');
+    };
+    expect(fail).toThrow(/^bad branch layout$/u);
+    throws(
+      () => expect(fail).toThrow(/immediate consumer/u),
+      /immediate consumer.*bad branch layout/
+    );
+    expect(fail).not.toThrow(/immediate consumer/u);
+    throws(
+      () => expect(fail).not.toThrow(/branch/),
+      /branch.*bad branch layout/
+    );
+  });
+
+  it('toThrow matches thrown strings without changing RegExp state', () => {
+    const fail = () => {
+      throw 'missing input';
+    };
+    const pattern = /^missing input$/gi;
+    pattern.lastIndex = 3;
+    expect(fail).toThrow(pattern);
+    assert.equal(pattern.lastIndex, 3);
+    throws(() => expect(fail).toThrow(/output/), /output.*missing input/);
+  });
+
+  it('toThrow distinguishes a missing throw from a custom failure message', () => {
+    const returns = () => 42;
+    throws(() => expect(returns).toThrow(/input/), /input.*did not throw/);
+    expect(returns).not.toThrow(/input/);
+    throws(() => expect(returns).toThrow('custom failure'), /custom failure/);
+    const fail = () => {
+      throw new Error('different message');
+    };
+    expect(fail).toThrow('custom failure');
+    throws(() => expect(fail).not.toThrow('custom failure'), /custom failure/);
+  });
+
+  it('toThrow keeps usage errors separate from user exceptions', () => {
+    const fail = () => {
+      throw new Error('does not support async functions');
+    };
+    expect(fail).toThrow(/async functions/);
+    throws(() => expect(fail).toThrow(TypeError), TypeError);
+    throws(
+      () => expect(42).toThrow(/function/),
+      /Expected value to be a function/
+    );
+    throws(
+      () => expect(async () => 42).toThrow(/async/),
+      /does not support async functions/
+    );
   });
 
   it('expect().not.toContain() works', () => {
