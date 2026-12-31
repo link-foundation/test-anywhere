@@ -3,6 +3,11 @@
   "version": "0.9.1",
   "description": "A JavaScript testing framework that is built on top of built-in testing frameworks of Bun, Deno, and Node.js",
   "type": "module",
+  "files": [
+    "bin/",
+    "src/",
+    "CHANGELOG.md"
+  ],
   "main": "src/index.js",
   "types": "src/index.d.ts",
   "exports": {
@@ -15,23 +20,24 @@
     "test-anywhere": "./bin/test-anywhere.js"
   },
   "scripts": {
-    "test": "node --test tests/",
-    "test:node": "node --test tests/",
+    "test": "node scripts/run-node-tests.mjs",
+    "test:node": "node scripts/run-node-tests.mjs",
     "test:bun": "bun test",
     "test:deno": "deno test --allow-read",
-    "coverage": "node --test --experimental-test-coverage tests/",
-    "coverage:node": "node --test --experimental-test-coverage tests/",
+    "coverage": "node scripts/run-node-tests.mjs --experimental-test-coverage",
+    "coverage:node": "node scripts/run-node-tests.mjs --experimental-test-coverage",
     "coverage:bun": "bun test --coverage",
     "coverage:deno": "deno test --coverage=coverage --allow-read && deno coverage coverage",
     "coverage:check": "node scripts/check-node-coverage.mjs",
     "coverage:check:node": "node scripts/check-node-coverage.mjs",
     "coverage:check:bun": "node scripts/check-bun-coverage.mjs",
     "coverage:check:deno": "node scripts/check-deno-coverage.mjs",
-    "lint": "eslint .",
+    "lint": "eslint . --max-warnings 0",
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "check:file-size": "node scripts/check-file-size.mjs",
+    "test:ci": "node --test experiments/ci/*.mjs",
     "check": "npm run lint && npm run format:check && npm run check:file-size",
     "prepare": "husky || true",
     "changeset": "changeset",
@@ -57,13 +63,16 @@
     "node": ">=20.0.0"
   },
   "devDependencies": {
-    "@changesets/cli": "^2.29.7",
-    "eslint": "^9.38.0",
+    "@changesets/cli": "^3.2.0",
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-prettier": "^5.5.4",
     "husky": "^9.1.7",
-    "lint-staged": "^16.2.6",
-    "prettier": "^3.6.2"
+    "lino-arguments": "0.4.0",
+    "lint-staged": "^16.4.0",
+    "prettier": "^3.6.2",
+    "yaml": "^2.9.1"
   },
   "lint-staged": {
     "*.{js,mjs,cjs}": [

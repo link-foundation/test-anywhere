@@ -1,0 +1,43 @@
+name: Dependency and documentation maintenance
+on:
+  schedule:
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  GIT_CONFIG_COUNT: '1'
+  GIT_CONFIG_KEY_0: init.defaultBranch
+  GIT_CONFIG_VALUE_0: main
+
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24.x'
+          package-manager-cache: false
+      - run: node scripts/npm-audit-report.mjs
+        env:
+          AUDIT_FIXABLE_LEVEL: moderate
+      - if: ${{ !cancelled() }}
+        run: node scripts/check-deprecated-packages.mjs
+        env:
+          DEPRECATED_FAIL: 'true'
+      - name: Check external links with retries
+        if: ${{ !cancelled() }}
+        env:
+          LYCHEE_VERSION: v0.24.2
+          LYCHEE_SHA256_X86_64: 1f4e0ef7f6554a6ed33dd7ac144fb2e1bbed98598e7af973042fc5cd43951c9a
+          LYCHEE_SHA256_AARCH64: 91a7bd65685da41b90ccb9bc867a3d649a7818042dae04ff405e55a25bddee4c
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          bash scripts/install-lychee.sh
+          "$RUNNER_TEMP/lychee/bin/lychee" --max-retries 3 --exclude-path docs/case-studies --exclude-path dev/log .

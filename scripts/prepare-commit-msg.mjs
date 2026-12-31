@@ -3,9 +3,6 @@
 /**
  * Prepare commit message hook - warns if committing source changes without a changeset
  *
- * Uses link-foundation libraries:
- * - use-m: Dynamic package loading without package.json dependencies
- * - command-stream: Modern shell command execution with streaming support
  */
 
 import { readdirSync } from 'fs';
@@ -28,13 +25,7 @@ if (
   process.exit(0);
 }
 
-// Load use-m dynamically
-const { use } = eval(
-  await (await fetch('https://unpkg.com/use-m/use.js')).text()
-);
-
-// Import command-stream for shell command execution
-const { $ } = await use('command-stream');
+import { execFileSync } from 'node:child_process';
 
 try {
   // Check if there are any changesets (excluding README.md)
@@ -45,20 +36,11 @@ try {
   const changesetCount = changesetFiles.length;
 
   // Check if we're modifying source files, package.json, or tests
-  let modifiedSrc = [];
-  try {
-    const result = await $`git diff --cached --name-only`.run({
-      capture: true,
-    });
-    modifiedSrc = result.stdout
-      .split('\n')
-      .filter((file) => file.match(/^(src\/|package\.json)/))
-      .filter(Boolean);
-  } catch {
-    // No staged files
-    modifiedSrc = [];
-  }
-
+  const modifiedSrc = execFileSync('git', ['diff', '--cached', '--name-only'], {
+    encoding: 'utf8',
+  })
+    .split('\n')
+    .filter((file) => /^(src\/|package\.json$)/.test(file));
   // If we're modifying source files and there's no changeset, warn the user
   if (modifiedSrc.length > 0 && changesetCount === 0) {
     console.log('');

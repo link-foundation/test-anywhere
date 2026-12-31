@@ -18,6 +18,8 @@ export default [
         console: 'readonly',
         process: 'readonly',
         Buffer: 'readonly',
+        AbortSignal: 'readonly',
+        URL: 'readonly',
         __dirname: 'readonly',
         __filename: 'readonly',
         // Node.js 18+ globals
@@ -33,6 +35,7 @@ export default [
 
       // Code quality rules
       'no-unused-vars': 'error',
+      'max-lines': ['error', 1000],
       'no-console': 'off', // Allow console in this project
       'no-debugger': 'error',
 
@@ -59,7 +62,7 @@ export default [
   },
   {
     // Test files have different requirements
-    files: ['tests/**/*.js', '**/*.test.js'],
+    files: ['tests/**/*.js', '**/*.test.js', 'experiments/ci/*.mjs'],
     rules: {
       'require-await': 'off', // Async functions without await are common in tests
     },

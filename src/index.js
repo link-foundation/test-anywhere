@@ -129,11 +129,14 @@ function checkThrow(actual, expected, negated) {
       // Test from the start without changing lastIndex on global or sticky patterns.
       if (new RegExp(expected).test(message) === negated) {
         throw new Error(
-          `Expected thrown message ${negated ? 'not ' : ''}to match ${expected}, received ${JSON.stringify(message)}`
+          `Expected thrown message ${negated ? 'not ' : ''}to match ${expected}, received ${JSON.stringify(message)}`,
+          { cause: error }
         );
       }
     } else if (negated) {
-      throw new Error(expected || 'Expected function not to throw');
+      throw new Error(expected || 'Expected function not to throw', {
+        cause: error,
+      });
     }
     return;
   }

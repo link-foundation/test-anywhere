@@ -3,7 +3,7 @@
  * Tests the CLI entry point functionality including --help, --version, --verbose,
  * and the two syntax variants for option splitting.
  *
- * Note: These tests use execSync with the `node` command and are designed
+ * Note: These tests use execFileSync with the `node` command and are designed
  * to run on Node.js. On other runtimes (Bun, Deno), the tests will be skipped.
  */
 
@@ -18,11 +18,11 @@ const CLI_PATH = join(__dirname, '..', 'bin', 'test-anywhere.js');
 // Check if we're running on Node.js
 const isNode = getRuntime() === 'node';
 
-// Import execSync only on Node.js
-let execSync = null;
+// Import execFileSync only on Node.js
+let execFileSync = null;
 if (isNode) {
   const childProcess = await import('node:child_process');
-  execSync = childProcess.execSync;
+  execFileSync = childProcess.execFileSync;
 }
 
 /**
@@ -30,15 +30,12 @@ if (isNode) {
  * Only works on Node.js runtime
  */
 function runCli(args = [], options = {}) {
-  if (!isNode || !execSync) {
+  if (!isNode || !execFileSync) {
     return { stdout: '', stderr: '', exitCode: 1, skipped: true };
   }
 
-  const fullArgs = ['node', CLI_PATH, ...args];
-  const command = fullArgs.join(' ');
-
   try {
-    const output = execSync(command, {
+    const output = execFileSync(process.execPath, [CLI_PATH, ...args], {
       encoding: 'utf-8',
       timeout: 10000,
       ...options,
@@ -243,9 +240,12 @@ describe(`CLI documentation link${skipMsg}`, () => {
     }
     const result = runCli(['--help']);
     assert.ok(
-      result.stdout.includes(
-        'https://github.com/link-foundation/test-anywhere'
-      ),
+      result.stdout
+        .split(/\r?\n/)
+        .some(
+          (line) =>
+            line.trim() === 'https://github.com/link-foundation/test-anywhere'
+        ),
       'should include GitHub repository link'
     );
   });

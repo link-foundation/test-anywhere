@@ -1,122 +1,60 @@
 #!/usr/bin/env node
+import { execFileSync, spawnSync } from 'node:child_process';
+import { appendFileSync } from 'node:fs';
 
-/**
- * Publish to npm using OIDC trusted publishing
- * Usage: node scripts/publish-to-npm.mjs [--should-pull]
- *   should_pull: Optional flag to pull latest changes before publishing (for release job)
- *
- * Uses link-foundation libraries:
- * - use-m: Dynamic package loading without package.json dependencies
- * - command-stream: Modern shell command execution with streaming support
- * - lino-arguments: Unified configuration from CLI args, env vars, and .lenv files
- */
+import { makeConfig } from 'lino-arguments';
+import { captureVersionTree } from './version-lock.mjs';
+import { ensurePublished, registryVersion } from './registry.mjs';
 
-import { readFileSync, appendFileSync } from 'fs';
-
-// Load use-m dynamically
-const { use } = eval(
-  await (await fetch('https://unpkg.com/use-m/use.js')).text()
-);
-
-// Import link-foundation libraries
-const { $ } = await use('command-stream');
-const { makeConfig } = await use('lino-arguments');
-
-// Parse CLI arguments using lino-arguments
-const config = makeConfig({
+const { shouldPull } = makeConfig({
   yargs: ({ yargs, getenv }) =>
-    yargs.option('should-pull', {
+    yargs.strict().option('should-pull', {
       type: 'boolean',
       default: getenv('SHOULD_PULL', false),
-      describe: 'Pull latest changes before publishing',
     }),
 });
-
-const { shouldPull } = config;
-const MAX_RETRIES = 3;
-const RETRY_DELAY = 10000; // 10 seconds
-
-/**
- * Sleep for specified milliseconds
- * @param {number} ms
- */
-function sleep(ms) {
-  return new Promise((resolve) => globalThis.setTimeout(resolve, ms));
+if (shouldPull) {
+  execFileSync('git', ['fetch', 'origin', 'main']);
+  // Never silently publish a tree different from the one we checked.
+  execFileSync('git', [
+    'diff',
+    '--exit-code',
+    '--quiet',
+    'HEAD',
+    'origin/main',
+  ]);
 }
-
-/**
- * Append to GitHub Actions output file
- * @param {string} key
- * @param {string} value
- */
-function setOutput(key, value) {
-  const outputFile = process.env.GITHUB_OUTPUT;
-  if (outputFile) {
-    appendFileSync(outputFile, `${key}=${value}\n`);
-  }
-}
-
-async function main() {
-  try {
-    if (shouldPull) {
-      // Pull the latest changes we just pushed
-      await $`git pull origin main`;
-    }
-
-    // Get current version
-    const packageJson = JSON.parse(readFileSync('./package.json', 'utf8'));
-    const currentVersion = packageJson.version;
-    console.log(`Current version to publish: ${currentVersion}`);
-
-    // Check if this version is already published on npm
-    console.log(
-      `Checking if version ${currentVersion} is already published...`
+const {
+  manifest: { name, version },
+} = captureVersionTree('.');
+const { existing, pkg } = await ensurePublished({
+  read: () => registryVersion({ name, version }),
+  publish: () => {
+    const result = spawnSync(
+      'npm',
+      ['publish', '--access', 'public', '--provenance', '--ignore-scripts'],
+      { encoding: 'utf8', stdio: ['ignore', 'inherit', 'pipe'] }
     );
-    const checkResult =
-      await $`npm view "test-anywhere@${currentVersion}" version`.run({
-        capture: true,
-      });
-
-    // command-stream returns { code: 0 } on success, { code: 1 } on failure (e.g., E404)
-    // Exit code 0 means version exists, non-zero means version not found
-    if (checkResult.code === 0) {
-      console.log(`Version ${currentVersion} is already published to npm`);
-      setOutput('published', 'true');
-      setOutput('published_version', currentVersion);
-      setOutput('already_published', 'true');
-      return;
-    } else {
-      // Version not found on npm (E404), proceed with publish
-      console.log(
-        `Version ${currentVersion} not found on npm, proceeding with publish...`
-      );
+    if (result.stderr) {
+      process.stderr.write(result.stderr);
     }
-
-    // Publish to npm using OIDC trusted publishing with retry logic
-    for (let i = 1; i <= MAX_RETRIES; i++) {
-      console.log(`Publish attempt ${i} of ${MAX_RETRIES}...`);
-      try {
-        await $`npm run changeset:publish`;
-        setOutput('published', 'true');
-        setOutput('published_version', currentVersion);
-        console.log(`\u2705 Published test-anywhere@${currentVersion} to npm`);
-        return;
-      } catch {
-        if (i < MAX_RETRIES) {
-          console.log(
-            `Publish failed, waiting ${RETRY_DELAY / 1000}s before retry...`
-          );
-          await sleep(RETRY_DELAY);
-        }
-      }
-    }
-
-    console.error(`\u274C Failed to publish after ${MAX_RETRIES} attempts`);
-    process.exit(1);
-  } catch (error) {
-    console.error('Error:', error.message);
-    process.exit(1);
-  }
+    return result;
+  },
+});
+if (
+  pkg.gitHead &&
+  pkg.gitHead !==
+    execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim()
+) {
+  throw new Error('Published package targets another commit');
 }
-
-main();
+execFileSync(process.execPath, ['scripts/check-package.mjs', '--registry'], {
+  stdio: 'inherit',
+});
+console.log(`Verified ${name}@${version} on the public registry`);
+if (process.env.GITHUB_OUTPUT) {
+  appendFileSync(
+    process.env.GITHUB_OUTPUT,
+    `published=true\npublished_version=${version}\nalready_published=${existing}\n`
+  );
+}

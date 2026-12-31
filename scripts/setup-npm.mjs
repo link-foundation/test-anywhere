@@ -1,37 +1,13 @@
 #!/usr/bin/env node
-
-/**
- * Update npm for OIDC trusted publishing
- * npm trusted publishing requires npm >= 11.5.1
- * Update npm independently of the version bundled with Node.js.
- *
- * Uses link-foundation libraries:
- * - use-m: Dynamic package loading without package.json dependencies
- * - command-stream: Modern shell command execution with streaming support
- */
-
-// Load use-m dynamically
-const { use } = eval(
-  await (await fetch('https://unpkg.com/use-m/use.js')).text()
-);
-
-// Import command-stream for shell command execution
-const { $ } = await use('command-stream');
-
-try {
-  // Get current npm version
-  const currentResult = await $`npm --version`.run({ capture: true });
-  const currentVersion = currentResult.stdout.trim();
-  console.log(`Current npm version: ${currentVersion}`);
-
-  // Update npm to latest
-  await $`npm install -g npm@latest`;
-
-  // Get updated npm version
-  const updatedResult = await $`npm --version`.run({ capture: true });
-  const updatedVersion = updatedResult.stdout.trim();
-  console.log(`Updated npm version: ${updatedVersion}`);
-} catch (error) {
-  console.error('Error updating npm:', error.message);
-  process.exit(1);
+// Node 24 bundles npm. Verify OIDC support without fetching an untested latest CLI.
+import { execFileSync } from 'node:child_process';
+const version = execFileSync('npm', ['--version'], { encoding: 'utf8' }).trim();
+const [major, minor, patch] = version.split('.').map(Number);
+if (
+  !/^\d+\.\d+\.\d+$/.test(version) ||
+  major < 11 ||
+  (major === 11 && (minor < 5 || (minor === 5 && patch < 1)))
+) {
+  throw new Error('Install npm >=11.5.1 for trusted publishing');
 }
+console.log(`Using npm ${version} for trusted publishing`);

@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 3,
+  "collectedAt": "2026-12-31T13:05:05.315Z",
+  "issueNumber": 154,
+  "prNumber": "155",
+  "branchName": "issue-154-11740edf3d3d",
+  "tool": "codex",
+  "sessionId": "01a2cba7-911c-7393-9f77-8b26501c662f",
+  "rawCommand": "/home/box/.nvm/versions/node/v26.15.1/bin/node /home/box/.bun/install/global/node_modules/@link-assistant/hive-mind/src/cli/solve.mjs https://github.com/link-foundation/test-anywhere/issues/154 --development-log --deep-analysis --auto-merge --think high --attach-logs --verbose --no-tool-check --disable-report-issue --language en",
+  "developmentLogDirectory": "./dev/log/issues/154/pulls/155",
+  "caseStudyDirectory": "./docs/case-studies/issue-154",
+  "artifacts": {
+    "solveLog": "./dev/log/issues/154/pulls/155/sessions/01a2cba7-911c-7393-9f77-8b26501c662f/solve.log",
+    "solveLogRange": {
+      "startByte": 0,
+      "endByte": 1585808
+    },
+    "sessionFiles": [
+      "./dev/log/issues/154/pulls/155/sessions/01a2cba7-911c-7393-9f77-8b26501c662f/codex-01a2cba7-911c-7393-9f77-8b26501c662f.jsonl"
+    ]
+  }
+}

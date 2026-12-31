@@ -6,22 +6,13 @@
  *
  * Usage: node scripts/instant-version-bump.mjs --bump-type <major|minor|patch> [--description <description>]
  *
- * Uses link-foundation libraries:
- * - use-m: Dynamic package loading without package.json dependencies
- * - command-stream: Modern shell command execution with streaming support
- * - lino-arguments: Unified configuration from CLI args, env vars, and .lenv files
  */
 
 import { readFileSync, writeFileSync } from 'fs';
 
-// Load use-m dynamically
-const { use } = eval(
-  await (await fetch('https://unpkg.com/use-m/use.js')).text()
-);
-
-// Import link-foundation libraries
-const { $ } = await use('command-stream');
-const { makeConfig } = await use('lino-arguments');
+import { execFileSync } from 'node:child_process';
+import { captureVersionTree, syncVersionLock } from './version-lock.mjs';
+import { makeConfig } from 'lino-arguments';
 
 // Parse CLI arguments using lino-arguments
 const config = makeConfig({
@@ -59,7 +50,12 @@ try {
   console.log(`Current version: ${oldVersion}`);
 
   // Bump version using npm version (doesn't create git tag)
-  await $`npm version ${bumpType} --no-git-tag-version`;
+  const before = captureVersionTree('.');
+  execFileSync(
+    'npm',
+    ['version', bumpType, '--no-git-tag-version', '--ignore-scripts'],
+    { stdio: 'inherit' }
+  );
 
   // Get new version
   const updatedPackageJson = JSON.parse(readFileSync('package.json', 'utf-8'));
@@ -108,7 +104,7 @@ try {
 
   // Synchronize package-lock.json
   console.log('\nSynchronizing package-lock.json...');
-  await $`npm install --package-lock-only`;
+  syncVersionLock('.', before);
 
   console.log('\n✅ Instant version bump complete');
   console.log(`Version: ${oldVersion} → ${newVersion}`);

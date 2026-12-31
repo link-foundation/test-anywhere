@@ -1,0 +1,6 @@
+[
+  {
+    "annotation_level": "failure",
+    "message": "Canceling since a higher priority waiting request for checks-Checks and release-quality-refs/pull/155/merge exists"
+  }
+]

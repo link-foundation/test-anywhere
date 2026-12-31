@@ -54,7 +54,7 @@ console.log('Example usage with different runtimes:');
 console.log();
 console.log('  Node.js:');
 console.log(
-  `    node --test ${runnerArgs.length ? runnerArgs.join(' ') : '--test-timeout=5000'} tests/`
+  `    node --test ${runnerArgs.length ? runnerArgs.join(' ') : '--test-timeout=5000'} "tests/**/*.test.js"`
 );
 console.log();
 console.log('  Bun:');

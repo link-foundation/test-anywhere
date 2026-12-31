@@ -635,7 +635,7 @@ npm run coverage:node
 npm run coverage:bun
 npm run coverage:deno
 
-# Run coverage with 99% threshold enforcement
+# Run coverage with threshold enforcement
 npm run coverage:check          # Node.js with thresholds
 npm run coverage:check:node     # Node.js with thresholds
 npm run coverage:check:bun      # Bun with thresholds (via bunfig.toml)
@@ -646,8 +646,8 @@ npm run coverage:check:deno     # Deno with thresholds (via script)
 
 For CI/CD pipelines, you can enforce minimum coverage thresholds. Default thresholds vary by runtime due to differences in how coverage is calculated:
 
-- **Node.js & Deno**: 80% (includes test file coverage)
-- **Bun**: 75% (reports src/ files only, excludes test files)
+- **Node.js & Deno**: 80% for lines, branches and functions
+- **Bun**: 75% for lines and functions, plus the native Bun thresholds
 
 These baselines account for runtime-specific code paths that cannot all be tested in a single runtime environment.
 
@@ -673,7 +673,7 @@ node --test --experimental-test-coverage \
   --test-coverage-lines=80 \
   --test-coverage-branches=80 \
   --test-coverage-functions=80 \
-  tests/
+  "tests/**/*.test.js"
 ```
 
 #### Bun
@@ -729,7 +729,7 @@ const THRESHOLD = 80;
 // Node.js
 try {
   execSync(
-    `node --test --experimental-test-coverage --test-coverage-lines=${THRESHOLD} --test-coverage-branches=${THRESHOLD} --test-coverage-functions=${THRESHOLD} tests/`,
+    `node --test --experimental-test-coverage --test-coverage-lines=${THRESHOLD} --test-coverage-branches=${THRESHOLD} --test-coverage-functions=${THRESHOLD} "tests/**/*.test.js"`,
     { stdio: 'inherit' }
   );
   console.log('Coverage check passed!');
@@ -748,7 +748,7 @@ For integration with coverage reporting tools (Codecov, Coveralls, etc.):
 ```bash
 node --test --experimental-test-coverage \
   --test-reporter=lcov --test-reporter-destination=coverage.lcov \
-  tests/
+  "tests/**/*.test.js"
 ```
 
 #### Bun
@@ -806,7 +806,7 @@ deno coverage cov_profile --html
 Node.js provides experimental coverage support:
 
 ```bash
-node --test --experimental-test-coverage tests/
+npm run coverage:node
 ```
 
 For more details on coverage options, see the [Native Test Frameworks Comparison](./NATIVE_TEST_FRAMEWORKS_COMPARISON.md#6-coverage--reporting).

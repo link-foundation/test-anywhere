@@ -6,22 +6,13 @@
  *   release-version: Version number (e.g., 1.0.0)
  *   repository: GitHub repository (e.g., owner/repo)
  *
- * Uses link-foundation libraries:
- * - use-m: Dynamic package loading without package.json dependencies
- * - command-stream: Modern shell command execution with streaming support
- * - lino-arguments: Unified configuration from CLI args, env vars, and .lenv files
  */
 
+import { githubApi } from './github-api.mjs';
 import { readFileSync } from 'fs';
 
-// Load use-m dynamically
-const { use } = eval(
-  await (await fetch('https://unpkg.com/use-m/use.js')).text()
-);
-
-// Import link-foundation libraries
-const { $ } = await use('command-stream');
-const { makeConfig } = await use('lino-arguments');
+import { execFileSync } from 'node:child_process';
+import { makeConfig } from 'lino-arguments';
 
 // Parse CLI arguments using lino-arguments
 // Note: Using --release-version instead of --version to avoid conflict with yargs' built-in --version flag
@@ -58,36 +49,50 @@ try {
   // Read CHANGELOG.md
   const changelog = readFileSync('./CHANGELOG.md', 'utf8');
 
-  // Extract changelog entry for this version
-  // Read from CHANGELOG.md between this version header and the next version header
-  const versionHeaderRegex = new RegExp(`## ${version}[\\s\\S]*?(?=## \\d|$)`);
-  const match = changelog.match(versionHeaderRegex);
-
-  let releaseNotes = '';
-  if (match) {
-    // Remove the version header itself and trim
-    releaseNotes = match[0].replace(`## ${version}`, '').trim();
-  }
-
+  const releaseNotes = changelog
+    .split(/^## /m)
+    .find((entry) => entry.split(/\r?\n/)[0].trim() === version)
+    ?.slice(version.length)
+    .trim();
   if (!releaseNotes) {
-    releaseNotes = `Release ${version}`;
+    throw new Error(`Missing changelog entry for ${version}`);
   }
-
-  // Create release using GitHub API with JSON input
-  // This avoids shell escaping issues that occur when passing text via command-line arguments
-  // (Previously caused apostrophes like "didn't" to appear as "didn'''" in releases)
-  // See: docs/case-studies/issue-135 for detailed analysis
-  const payload = JSON.stringify({
-    tag_name: tag,
-    name: version,
-    body: releaseNotes,
+  const target = execFileSync('git', ['rev-parse', 'HEAD'], {
+    encoding: 'utf8',
+  }).trim();
+  const request = githubApi({
+    token: process.env.GH_TOKEN || process.env.GITHUB_TOKEN,
   });
-
-  await $`gh api repos/${repository}/releases -X POST --input -`.run({
-    stdin: payload,
-  });
-
-  console.log(`\u2705 Created GitHub release: ${tag}`);
+  let existing;
+  try {
+    existing = await request(
+      'GET',
+      `/repos/${repository}/releases/tags/${tag}`
+    );
+  } catch (error) {
+    if (error.status !== 404) {
+      throw error;
+    }
+  }
+  if (existing) {
+    if (
+      existing.draft ||
+      execFileSync('git', ['rev-parse', `refs/tags/${tag}^{commit}`], {
+        encoding: 'utf8',
+      }).trim() !== target
+    ) {
+      throw new Error('Existing release targets another commit');
+    }
+    console.log(`Release ${tag} already exists`);
+  } else {
+    await request('POST', `/repos/${repository}/releases`, {
+      tag_name: tag,
+      target_commitish: target,
+      name: version,
+      body: releaseNotes,
+    });
+    console.log(`Created GitHub release ${tag}`);
+  }
 } catch (error) {
   console.error('Error creating release:', error.message);
   process.exit(1);
