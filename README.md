@@ -635,7 +635,7 @@ npm run coverage:node
 npm run coverage:bun
 npm run coverage:deno
 
-# Run coverage with 99% threshold enforcement
+# Run coverage with threshold enforcement
 npm run coverage:check          # Node.js with thresholds
 npm run coverage:check:node     # Node.js with thresholds
 npm run coverage:check:bun      # Bun with thresholds (via bunfig.toml)
@@ -646,8 +646,8 @@ npm run coverage:check:deno     # Deno with thresholds (via script)
 
 For CI/CD pipelines, you can enforce minimum coverage thresholds. Default thresholds vary by runtime due to differences in how coverage is calculated:
 
-- **Node.js & Deno**: 80% (includes test file coverage)
-- **Bun**: 75% (reports src/ files only, excludes test files)
+- **Node.js & Deno**: 80% for lines, branches and functions
+- **Bun**: 75% for lines and functions, plus the native Bun thresholds
 
 These baselines account for runtime-specific code paths that cannot all be tested in a single runtime environment.
 
