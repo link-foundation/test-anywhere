@@ -13,9 +13,9 @@
 test at experiments/ci/coverage.mjs:10:1
 ✖ Deno enforces the coloured aggregate and rejects missing reports (25.943333ms)
   AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
-  
+
   0 !== 1
-  
+
       at TestContext.<anonymous> (file:///tmp/gh-issue-solver-1798712965380/experiments/ci/coverage.mjs:15:9)
       at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
       at Test.run (node:internal/test_runner/test:1446:25)

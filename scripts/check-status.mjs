@@ -24,7 +24,24 @@ if (mode === 'changeset-pr') {
 const failed = Object.keys(jobs).filter(
   (name) => !['success', 'skipped'].includes(jobs[name].result)
 );
-if (failed.length) {
+// A later synchronize run can replace only these two read-only jobs.
+// An unreadable head, a ready run or any real failure still fails the gate.
+const { RUN_HEAD, CURRENT_HEAD } = process.env;
+const superseded =
+  pr &&
+  process.env.PR_ACTION === 'synchronize' &&
+  [RUN_HEAD, CURRENT_HEAD].every((sha) => /^[a-f0-9]{40}$/.test(sha)) &&
+  RUN_HEAD !== CURRENT_HEAD &&
+  failed.length > 0 &&
+  failed.every(
+    (name) =>
+      ['quality', 'test'].includes(name) && jobs[name].result === 'cancelled'
+  );
+if (superseded) {
+  console.log(
+    `PR moved from ${RUN_HEAD} to ${CURRENT_HEAD}. Replaced checks: ${failed.join(', ')}`
+  );
+} else if (failed.length) {
   console.error(`::error::Failing jobs: ${failed.join(', ')}`);
   process.exitCode = 1;
 } else {

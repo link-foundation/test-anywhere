@@ -406,4 +406,11 @@ jobs:
           NEEDS_JSON: ${{ toJSON(needs) }}
           RELEASE_MODE: ${{ inputs.release_mode }}
           PR_ACTION: ${{ github.event.action }}
-        run: node scripts/check-status.mjs
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          RUN_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          if [[ "$PR_ACTION" == synchronize && "$PR_NUMBER" =~ ^[0-9]+$ ]]; then
+            CURRENT_HEAD=$(git ls-remote origin "refs/pull/$PR_NUMBER/head" | cut -f1) || CURRENT_HEAD=''
+            export CURRENT_HEAD
+          fi
+          node scripts/check-status.mjs

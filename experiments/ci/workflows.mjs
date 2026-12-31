@@ -49,7 +49,7 @@ test('every release job reaches the terminal gate, all workflows have bounded jo
   assert.equal(retry.jobs.rerun.permissions.actions, 'write');
 });
 
-function status(event, action, overrides = {}, mode = '') {
+function status(event, action, overrides = {}, mode = '', currentHead = '') {
   const needs = Object.fromEntries(
     gate.needs.map((name) => [
       name,
@@ -66,6 +66,8 @@ function status(event, action, overrides = {}, mode = '') {
       ...process.env,
       GITHUB_EVENT_NAME: event,
       PR_ACTION: action,
+      RUN_HEAD: 'a'.repeat(40),
+      CURRENT_HEAD: currentHead,
       RELEASE_MODE: mode,
       NEEDS_JSON: JSON.stringify(needs),
     },
@@ -92,4 +94,17 @@ test('no green status for cancelled, failed or silently skipped required jobs', 
       1
     );
   }
+});
+
+test('superseded PR synchronization can cancel only replaceable jobs', () => {
+  const stale = (jobs, action = 'synchronize', head = 'b'.repeat(40)) =>
+    status('pull_request', action, jobs, '', head).status;
+  assert.equal(stale({ quality: 'cancelled', test: 'skipped' }), 0);
+  assert.equal(stale({ test: 'cancelled' }), 0);
+  assert.equal(stale({ test: 'cancelled' }, 'synchronize', 'a'.repeat(40)), 1);
+  assert.equal(stale({ test: 'cancelled' }, 'synchronize', 'unknown'), 1);
+  assert.equal(stale({ test: 'cancelled' }, 'ready_for_review'), 1);
+  assert.equal(stale({ test: 'failure' }), 1);
+  assert.equal(stale({ coverage: 'cancelled' }), 1);
+  assert.equal(stale({ quality: 'failure', test: 'cancelled' }), 1);
 });
