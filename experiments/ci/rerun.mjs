@@ -76,7 +76,7 @@ test('replay only the hosted acquisition failure and its dependents', async () =
     { annotations: [] },
     { attempt: 3 },
     { latest: [] },
-    { latest: [run, { ...run, id: 1, run_number: 10 }] },
+    { latest: [run, { ...run, id: 1, run_number: run.run_number + 1 }] },
     {
       jobs: [
         cancelled,

@@ -74,7 +74,11 @@ function status(event, action, overrides = {}, mode = '') {
 }
 
 test('no green status for cancelled, failed or silently skipped required jobs', () => {
-  const full = { 'legacy-deno': 'success', coverage: 'success' };
+  const full = {
+    'legacy-deno': 'success',
+    coverage: 'success',
+    codeql: 'success',
+  };
   assert.equal(status('pull_request', 'synchronize').status, 0);
   assert.equal(status('pull_request', 'ready_for_review').status, 1);
   assert.equal(status('pull_request', 'ready_for_review', full).status, 0);

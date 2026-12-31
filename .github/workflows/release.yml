@@ -74,6 +74,24 @@ jobs:
       - run: npm run lint
       - run: npm run test:ci
       - run: node scripts/npm-audit-report.mjs
+      - name: Check dependency review availability
+        if: github.event_name != 'workflow_dispatch'
+        id: graph
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          mode=()
+          if [[ "$GITHUB_EVENT_NAME" == push ]]; then mode=(--require); fi
+          bash scripts/check-dependency-graph.sh "$BASE" "$HEAD" "${mode[@]}"
+      - name: Review new dependencies
+        if: github.event_name == 'pull_request' && steps.graph.outputs.enabled == 'true'
+        uses: actions/dependency-review-action@v5
+        with:
+          fail-on-severity: high
+          show-openssf-scorecard: false
       - name: Scan tracked files for secrets
         run: npx --yes -p secretlint@15.3.0 node scripts/check-secrets.mjs
       - name: Check documentation links
@@ -200,10 +218,68 @@ jobs:
           deno-version: v2.x
       - run: npm run coverage:check:${{ matrix.runtime }}
 
+  codeql:
+    needs: quality
+    if: github.event.action != 'synchronize'
+    name: CodeQL
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      CODEQL_ACTION_DIFF_INFORMED_QUERIES: 'false'
+    permissions:
+      actions: read
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@v4
+        with:
+          languages: javascript-typescript
+          config-file: ./.github/codeql/codeql-config.yml
+          # Repeated analyses of a SHA would try to save the same TRAP cache.
+          trap-caching: false
+
+      - name: Prepare interpreter logs
+        run: mkdir "$RUNNER_TEMP/interpreter"
+
+      - name: Analyze
+        id: analyze
+        env:
+          CODEQL_ACTION_EXTRA_OPTIONS: >-
+            {"database":{"interpret-results":["--logdir=${{ runner.temp }}/interpreter"]}}
+        uses: github/codeql-action/analyze@v4
+        with:
+          output: codeql-results
+
+      - name: Require clean CodeQL results
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p codeql-results
+          cp -R "$RUNNER_TEMP/interpreter" codeql-results/
+          node scripts/check-codeql-results.mjs codeql-results
+
+      - name: Verify stored CodeQL analysis
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          SARIF_ID: ${{ steps.analyze.outputs.sarif-id }}
+        run: node scripts/check-stored-analysis.mjs
+
+      - name: Preserve CodeQL reports
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: codeql-results-javascript-typescript
+          path: codeql-results
+          if-no-files-found: error
+
   # Keep npm OIDC in release.yml. Neither PRs nor checks-only dispatches get write tokens.
   release:
     name: Release
-    needs: [quality, test, legacy-deno, coverage]
+    needs: [quality, test, legacy-deno, coverage, codeql]
     if: >-
       github.ref == 'refs/heads/main' &&
       ((github.event_name == 'push' && needs.quality.outputs.pending == 'true') ||
@@ -254,7 +330,7 @@ jobs:
 
   changeset-pr:
     name: Create Changeset PR
-    needs: [quality, test, legacy-deno, coverage]
+    needs: [quality, test, legacy-deno, coverage, codeql]
     if: github.event_name == 'workflow_dispatch' && inputs.release_mode == 'changeset-pr' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -291,7 +367,7 @@ jobs:
 
   pipeline-status:
     name: Pipeline Status
-    needs: [quality, test, legacy-deno, coverage, release, changeset-pr]
+    needs: [quality, test, legacy-deno, coverage, codeql, release, changeset-pr]
     if: ${{ !cancelled() }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5

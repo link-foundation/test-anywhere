@@ -9,7 +9,7 @@ if (code || full) {
   required.push('test');
 }
 if (full) {
-  required.push('legacy-deno', 'coverage');
+  required.push('legacy-deno', 'coverage', 'codeql');
 }
 if (
   mode === 'instant' ||
