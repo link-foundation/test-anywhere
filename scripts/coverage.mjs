@@ -1,3 +1,4 @@
+import { nodeTestFiles } from '../src/node-test-files.js';
 import { spawn } from 'node:child_process';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -79,7 +80,7 @@ async function report(runtime) {
     return run(process.execPath, [
       '--test',
       '--experimental-test-coverage',
-      'tests/',
+      ...nodeTestFiles(),
     ]);
   }
   if (runtime === 'bun') {

@@ -246,3 +246,46 @@ test(
     assert.throws(check, /Preserve pending/);
   }
 );
+
+test(
+  'only the exact package badge marks release notes as formatted',
+  { skip: process.platform === 'win32' },
+  (t) => {
+    const cwd = sandbox(t);
+    writeFileSync(
+      join(cwd, 'gh'),
+      '#!/bin/sh\nif [ "$3" = "-X" ]; then cat > updated.json; else cat release.json; fi\n',
+      { mode: 0o755 }
+    );
+    const format = (body) => {
+      writeFileSync(join(cwd, 'release.json'), JSON.stringify({ body }));
+      return execFileSync(
+        process.execPath,
+        [
+          'scripts/format-release-notes.mjs',
+          '--release-id',
+          '1',
+          '--repository',
+          'example/repo',
+          '--release-version',
+          'v1.2.3',
+        ],
+        {
+          cwd,
+          encoding: 'utf8',
+          env: {
+            ...process.env,
+            COMMIT_SHA: '',
+            PATH: cwd + delimiter + process.env.PATH,
+          },
+        }
+      );
+    };
+    format('### Patch Changes\n\n- Mention img.shields.io in documentation.');
+    const { body } = JSON.parse(
+      readFileSync(join(cwd, 'updated.json'), 'utf8')
+    );
+    assert.match(body, /badge\/npm-1\.2\.3-blue/);
+    assert.match(format(body), /already formatted/);
+  }
+);

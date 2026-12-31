@@ -10,6 +10,7 @@
  *   2. Command keyword: $ [wrapper-options] command [command-options]
  */
 
+import { nodeTestFiles } from '../src/node-test-files.js';
 import { spawn } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -35,7 +36,6 @@ function isRuntimeAvailable(runtime) {
     const command = runtime === 'node' ? 'node' : runtime;
     const child = spawn(command, ['--version'], {
       stdio: 'ignore',
-      shell: process.platform === 'win32',
     });
 
     child.on('error', () => resolve(false));
@@ -212,15 +212,7 @@ function buildCommand(runtime, testFiles, commandOptions, verbose) {
       break;
 
     case 'node':
-      args.push('--test');
-      // Add test files (default to tests/ if none specified)
-      if (testFiles.length === 0) {
-        args.push('tests/');
-      } else {
-        args.push(...testFiles);
-      }
-      // Add runner options
-      args.push(...commandOptions);
+      args.push('--test', ...commandOptions, ...nodeTestFiles(testFiles));
       break;
   }
 
@@ -269,7 +261,6 @@ async function main() {
 
   const child = spawn(runtime, commandArgs, {
     stdio: 'inherit',
-    shell: process.platform === 'win32',
   });
 
   child.on('error', (err) => {
@@ -278,7 +269,7 @@ async function main() {
   });
 
   child.on('close', (code) => {
-    process.exit(code ?? 0);
+    process.exit(code ?? 1);
   });
 }
 

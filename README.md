@@ -673,7 +673,7 @@ node --test --experimental-test-coverage \
   --test-coverage-lines=80 \
   --test-coverage-branches=80 \
   --test-coverage-functions=80 \
-  tests/
+  "tests/**/*.test.js"
 ```
 
 #### Bun
@@ -729,7 +729,7 @@ const THRESHOLD = 80;
 // Node.js
 try {
   execSync(
-    `node --test --experimental-test-coverage --test-coverage-lines=${THRESHOLD} --test-coverage-branches=${THRESHOLD} --test-coverage-functions=${THRESHOLD} tests/`,
+    `node --test --experimental-test-coverage --test-coverage-lines=${THRESHOLD} --test-coverage-branches=${THRESHOLD} --test-coverage-functions=${THRESHOLD} "tests/**/*.test.js"`,
     { stdio: 'inherit' }
   );
   console.log('Coverage check passed!');
@@ -748,7 +748,7 @@ For integration with coverage reporting tools (Codecov, Coveralls, etc.):
 ```bash
 node --test --experimental-test-coverage \
   --test-reporter=lcov --test-reporter-destination=coverage.lcov \
-  tests/
+  "tests/**/*.test.js"
 ```
 
 #### Bun
@@ -806,7 +806,7 @@ deno coverage cov_profile --html
 Node.js provides experimental coverage support:
 
 ```bash
-node --test --experimental-test-coverage tests/
+npm run coverage:node
 ```
 
 For more details on coverage options, see the [Native Test Frameworks Comparison](./NATIVE_TEST_FRAMEWORKS_COMPARISON.md#6-coverage--reporting).

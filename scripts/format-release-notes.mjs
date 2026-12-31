@@ -68,8 +68,11 @@ try {
   );
   const currentBody = releaseData.body || '';
 
-  // Skip if already formatted (has shields.io badge image)
-  if (currentBody.includes('img.shields.io')) {
+  const versionWithoutV = version.replace(/^v/, '');
+  const npmBadge = `[![npm version](https://img.shields.io/badge/npm-${versionWithoutV}-blue.svg)](https://www.npmjs.com/package/${packageName}/v/${versionWithoutV})`;
+
+  // Match the exact footer generated for this package and version.
+  if (currentBody.trimEnd().endsWith(npmBadge)) {
     console.log('ℹ️ Release notes already formatted');
     process.exit(0);
   }
@@ -178,9 +181,6 @@ try {
   }
 
   // Build formatted release notes
-  const versionWithoutV = version.replace(/^v/, '');
-  const npmBadge = `[![npm version](https://img.shields.io/badge/npm-${versionWithoutV}-blue.svg)](https://www.npmjs.com/package/${packageName}/v/${versionWithoutV})`;
-
   let formattedBody = `${cleanDescription}`;
 
   // Add PR link if available
