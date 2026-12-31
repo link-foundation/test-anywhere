@@ -236,7 +236,8 @@ export interface ExpectMatchers<T> {
   toBeFalsy(message?: string): void;
   toContain(expected: any, message?: string): void;
   toMatch(regexp: RegExp, message?: string): void;
-  toThrow(message?: string): void;
+  /** Match a thrown message with a RegExp or provide a custom failure message. */
+  toThrow(expected?: RegExp | string): void;
   not: {
     toBe(expected: T, message?: string): void;
     toEqual(expected: T, message?: string): void;
@@ -246,6 +247,7 @@ export interface ExpectMatchers<T> {
     toBeFalsy(message?: string): void;
     toContain(expected: any, message?: string): void;
     toMatch(regexp: RegExp, message?: string): void;
+    toThrow(expected?: RegExp | string): void;
   };
 }
 

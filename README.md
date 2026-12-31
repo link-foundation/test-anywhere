@@ -423,8 +423,15 @@ expect(value).toBeTruthy(); // Truthy check
 expect(value).toBeFalsy(); // Falsy check
 expect(array).toContain(item); // Array/string contains
 expect(string).toMatch(/pattern/); // Regex match
-expect(fn).toThrow(); // Function throws
+expect(fn).toThrow(); // Any synchronous throw
+expect(fn).toThrow(/invalid input/i); // Match the error message or thrown string
+expect(fn).toThrow('Expected invalid input to fail'); // Custom failure message
+expect(fn).not.toThrow(/timeout/); // Returns normally or throws a different message
 ```
+
+With a regular expression, `toThrow` fails if the function returns normally or
+the message doesn't match. A string argument only sets the assertion's failure
+message. Use `assertRejects` for async functions.
 
 **Complete Example:**
 
