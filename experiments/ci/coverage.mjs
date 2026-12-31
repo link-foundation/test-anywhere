@@ -23,7 +23,7 @@ test(
     const run = (report, threshold) =>
       spawnSync(
         process.execPath,
-        ['scripts/check-deno-coverage.mjs', '--threshold=' + threshold],
+        ['scripts/check-deno-coverage.mjs', `--threshold=${threshold}`],
         {
           encoding: 'utf8',
           env: {

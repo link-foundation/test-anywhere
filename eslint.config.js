@@ -18,6 +18,8 @@ export default [
         console: 'readonly',
         process: 'readonly',
         Buffer: 'readonly',
+        AbortSignal: 'readonly',
+        URL: 'readonly',
         __dirname: 'readonly',
         __filename: 'readonly',
         // Node.js 18+ globals
@@ -59,7 +61,7 @@ export default [
   },
   {
     // Test files have different requirements
-    files: ['tests/**/*.js', '**/*.test.js'],
+    files: ['tests/**/*.js', '**/*.test.js', 'experiments/ci/*.mjs'],
     rules: {
       'require-await': 'off', // Async functions without await are common in tests
     },

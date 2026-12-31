@@ -4,23 +4,13 @@
  * Create a changeset file for manual releases
  * Usage: node scripts/create-manual-changeset.mjs --bump-type <major|minor|patch> [--description <description>]
  *
- * Uses link-foundation libraries:
- * - use-m: Dynamic package loading without package.json dependencies
- * - command-stream: Modern shell command execution with streaming support
- * - lino-arguments: Unified configuration from CLI args, env vars, and .lenv files
  */
 
 import { writeFileSync } from 'fs';
 import { randomBytes } from 'crypto';
 
-// Load use-m dynamically
-const { use } = eval(
-  await (await fetch('https://unpkg.com/use-m/use.js')).text()
-);
-
-// Import link-foundation libraries
-const { $ } = await use('command-stream');
-const { makeConfig } = await use('lino-arguments');
+import { execFileSync } from 'node:child_process';
+import { makeConfig } from 'lino-arguments';
 
 // Parse CLI arguments using lino-arguments
 const config = makeConfig({
@@ -67,12 +57,14 @@ ${description}
   writeFileSync(changesetFile, content, 'utf-8');
 
   console.log(`Created changeset: ${changesetFile}`);
-  console.log('Content:');
-  console.log(content);
 
   // Format with Prettier
   console.log('\nFormatting with Prettier...');
-  await $`npx prettier --write "${changesetFile}"`;
+  execFileSync(
+    process.execPath,
+    ['node_modules/prettier/bin/prettier.cjs', '--write', changesetFile],
+    { stdio: 'inherit' }
+  );
 
   console.log('\n✅ Changeset created and formatted successfully');
 } catch (error) {

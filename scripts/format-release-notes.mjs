@@ -13,23 +13,10 @@
  * 3. Look up PRs that contain the commit via GitHub API
  * 4. If no PR found, simply don't display any PR link (no guessing)
  *
- * Uses link-foundation libraries:
- * - use-m: Dynamic package loading without package.json dependencies
- * - command-stream: Modern shell command execution with streaming support
- * - lino-arguments: Unified configuration from CLI args, env vars, and .lenv files
- *
- * Note: Uses --release-version instead of --version to avoid conflict with yargs' built-in --version flag.
- * See: https://github.com/link-foundation/lino-arguments/issues/13
  */
 
-// Load use-m dynamically
-const { use } = eval(
-  await (await fetch('https://unpkg.com/use-m/use.js')).text()
-);
-
-// Import link-foundation libraries
-const { $ } = await use('command-stream');
-const { makeConfig } = await use('lino-arguments');
+import { execFileSync } from 'node:child_process';
+import { makeConfig } from 'lino-arguments';
 
 // Parse CLI arguments using lino-arguments
 // Note: Using --release-version instead of --version to avoid conflict with yargs' built-in --version flag
@@ -74,11 +61,11 @@ const packageName = 'test-anywhere';
 
 try {
   // Get current release body
-  const result = await $`gh api repos/${repository}/releases/${releaseId}`.run({
-    capture: true,
-  });
-  const releaseData = JSON.parse(result.stdout);
-
+  const releaseData = JSON.parse(
+    execFileSync('gh', ['api', `repos/${repository}/releases/${releaseId}`], {
+      encoding: 'utf8',
+    })
+  );
   const currentBody = releaseData.body || '';
 
   // Skip if already formatted (has shields.io badge image)
@@ -111,9 +98,9 @@ try {
       }
     }
   } else {
-    console.log('⚠️ Could not parse changes from release notes');
-    console.log('   Looking for pattern: ### [Major|Minor|Patch] Changes');
-    process.exit(0);
+    throw new Error(
+      'Expected a Major, Minor or Patch changes section in release notes'
+    );
   }
 
   // Clean up the description:
@@ -148,11 +135,18 @@ try {
     );
 
     try {
-      const prResult =
-        await $`gh api "repos/${repository}/commits/${commitShaToLookup}/pulls"`.run(
-          { capture: true }
-        );
-      const prsData = JSON.parse(prResult.stdout);
+      const prsData = JSON.parse(
+        execFileSync(
+          'gh',
+          [
+            'api',
+            '--paginate',
+            '--slurp',
+            `repos/${repository}/commits/${commitShaToLookup}/pulls`,
+          ],
+          { encoding: 'utf8' }
+        )
+      ).flat();
 
       // Find the PR that's not the version bump PR (not "chore: version packages")
       const relevantPr = prsData.find(
@@ -198,10 +192,18 @@ try {
 
   // Update the release using JSON input to properly handle special characters
   const updatePayload = JSON.stringify({ body: formattedBody });
-  await $`gh api repos/${repository}/releases/${releaseId} -X PATCH --input -`.run(
-    { stdin: updatePayload }
+  execFileSync(
+    'gh',
+    [
+      'api',
+      `repos/${repository}/releases/${releaseId}`,
+      '-X',
+      'PATCH',
+      '--input',
+      '-',
+    ],
+    { input: updatePayload }
   );
-
   console.log(`✅ Formatted release notes for v${versionWithoutV}`);
   if (prNumber) {
     console.log(`   - Added link to PR #${prNumber}`);

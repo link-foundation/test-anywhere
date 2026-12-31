@@ -7,20 +7,10 @@
  *   repository: GitHub repository (e.g., owner/repo)
  *   commit_sha: Commit SHA for PR detection
  *
- * Uses link-foundation libraries:
- * - use-m: Dynamic package loading without package.json dependencies
- * - command-stream: Modern shell command execution with streaming support
- * - lino-arguments: Unified configuration from CLI args, env vars, and .lenv files
  */
 
-// Load use-m dynamically
-const { use } = eval(
-  await (await fetch('https://unpkg.com/use-m/use.js')).text()
-);
-
-// Import link-foundation libraries
-const { $ } = await use('command-stream');
-const { makeConfig } = await use('lino-arguments');
+import { execFileSync } from 'node:child_process';
+import { makeConfig } from 'lino-arguments';
 
 // Parse CLI arguments using lino-arguments
 // Note: Using --release-version instead of --version to avoid conflict with yargs' built-in --version flag
@@ -56,28 +46,26 @@ if (!version || !repository || !commitSha) {
 
 const tag = `v${version}`;
 
-try {
-  // Get the release ID for this version
-  let releaseId = '';
-  try {
-    const result =
-      await $`gh api "repos/${repository}/releases/tags/${tag}" --jq '.id'`.run(
-        { capture: true }
-      );
-    releaseId = result.stdout.trim();
-  } catch {
-    console.log(`\u26A0\uFE0F Could not find release for ${tag}`);
-    process.exit(0);
-  }
-
-  if (releaseId) {
-    console.log(`Formatting release notes for ${tag}...`);
-    // Pass the trigger commit SHA for PR detection
-    // This allows proper PR lookup even if the changelog doesn't have a commit hash
-    await $`node scripts/format-release-notes.mjs --release-id "${releaseId}" --release-version "${tag}" --repository "${repository}" --commit-sha "${commitSha}"`;
-    console.log(`\u2705 Formatted release notes for ${tag}`);
-  }
-} catch (error) {
-  console.error('Error formatting release:', error.message);
-  process.exit(1);
+const releaseId = execFileSync(
+  'gh',
+  ['api', `repos/${repository}/releases/tags/${tag}`, '--jq', '.id'],
+  { encoding: 'utf8' }
+).trim();
+if (!/^\d+$/.test(releaseId)) {
+  throw new Error('Missing GitHub release ID');
 }
+execFileSync(
+  process.execPath,
+  [
+    'scripts/format-release-notes.mjs',
+    '--release-id',
+    releaseId,
+    '--release-version',
+    tag,
+    '--repository',
+    repository,
+    '--commit-sha',
+    commitSha,
+  ],
+  { stdio: 'inherit' }
+);

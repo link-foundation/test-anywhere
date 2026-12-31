@@ -1,0 +1,14 @@
+dev/log/
+.env
+.env.*
+*.log
+coverage/
+ci-logs/
+*.tgz
+.eslintcache
+.npm/
+dist/
+build/
+*.tsbuildinfo
+*.lcov
+.DS_Store
